@@ -527,6 +527,26 @@ h1 span { display: block; }
   </div>
 </section>
 
+<section class="ch" id="vdos">
+  <div class="wrap">
+    <p class="eyebrow">vdos</p>
+    <h2 class="head">English in, Bash out. <span class="dim">Level with the 2020 winner.</span></h2>
+    <p class="lede">vdos's brain learns from examples in <b>one pass</b>, offline, with no large language model. Here it meets the recipe that won NeurIPS 2020's NLC2CMD, both trained on the same 8,090 pairs of the official NL2Bash split.</p>
+    <div class="score">
+      <span class="big"><a href="https://github.com/devkancheti4-design/vdos-nlc2cmd" aria-label="0.456, see the results"><span data-lock>0.456</span></a></span>
+      <p class="big-note"><b>with five answers, on the competition's own scorer,</b> against 0.432 for the winner's recipe. With one answer it is 0.191 against 0.232. Over 556 test requests, neither gap is outside the noise.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>One pass</b><p>A few minutes to learn. The winner's recipe trained for 82 minutes on a GPU.</p></div>
+      <div class="stat"><b>58 ms</b><p>A request, from raw text. The winner's recipe takes 101 ms.</p></div>
+      <div class="stat"><b>556</b><p>Test requests, scored once.</p></div>
+      <div class="stat"><b>Offline</b><p>No large language model, nothing online.</p></div>
+    </div>
+    <p class="limit"><b>What it can't do yet.</b> It answers with commands it has learned, so it can't be exactly right on the 35% of test requests whose command shape never appears in training. That is where the winner's recipe pulls ahead. And this is not a leaderboard place: the 2020 final test was a different set.</p>
+    <p class="more"><a href="https://github.com/devkancheti4-design/vdos-nlc2cmd">Results and code ›</a><a href="https://devkancheti4-design.github.io/vdos-first-look/">See vdos ›</a></p>
+  </div>
+</section>
+
 <section class="ch" style="padding-top:0">
   <div class="wrap">
     <div class="tiles two">
