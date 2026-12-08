@@ -1,786 +1,439 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Devieswar Kancheti</title>
-<meta name="description" content="Devieswar Kancheti builds AI tools and proves them. Founder of Model D and Face Law Labs, contributor to Graphify's core and claude-mem. Papers, results and open-source work in one place.">
-<meta name="author" content="Devieswar Kancheti">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vdos</title>
+<meta name="description" content="vdos: the assistant you trust, for a tenth of the tokens. Same answers, a fraction of the meter. Opening soon, by invitation.">
+<meta property="og:title" content="vdos">
+<meta property="og:description" content="The assistant you trust, for a tenth of the tokens. Opening soon, by invitation.">
 <link rel="canonical" href="https://devieswarkancheti.com/">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Devieswar Kancheti">
-<meta property="og:description" content="I build AI tools. Then I prove them.">
 <meta property="og:url" content="https://devieswarkancheti.com/">
-<meta property="og:image" content="https://devieswarkancheti.com/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Devieswar Kancheti. I build AI tools. Then I prove them. A brass plumb line hangs on a black stage.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a2bb8">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Devieswar Kancheti",
-  "url": "https://devieswarkancheti.com/",
-  "description": "Builds AI tools and proves them. Founder of Model D and Face Law Labs. Contributor to Graphify and claude-mem.",
-  "affiliation": { "@type": "CollegeOrUniversity", "name": "SRM University AP" },
-  "sameAs": [
-    "https://github.com/devkancheti4-design",
-    "https://www.linkedin.com/in/devieswar-kancheti-267016391/"
-  ]
-}
-</script>
-<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: a keynote on a black stage. One idea per screen, a brass plumb line hanging over all of it, one sheet of white paper for the papers. */
-@font-face { font-family: "Atkinson Next"; src: url("fonts/atkinson-next.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
-@font-face { font-family: "Atkinson Mono"; src: url("fonts/atkinson-mono.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
-
-:root {
-  --stage: #000;
-  --ink: #f5f5f7;
-  --dim: #86868b;
-  --unlit: #5c5c61;
-  --tile: #141416;
-  --tile-up: #1d1d1f;
-  --track: #2c2c2e;
-  --link: #2997ff;
-  --brass: #d6b26c;
-  --paper: #f5f5f7;
-  --paper-ink: #1d1d1f;
-  --paper-dim: #6e6e73;
-  --paper-rule: #d2d2d7;
-  --paper-link: #0066cc;
-  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans Text", "Segoe UI Variable Text", "Segoe UI", Roboto, "Atkinson Next", sans-serif;
-  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Google Sans", "Segoe UI Variable Display", "Segoe UI", Roboto, "Atkinson Next", sans-serif;
-  --mono: "Atkinson Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --ease: cubic-bezier(.2, .7, .2, 1);
-  color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 3.25rem; }
-.motion { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--stage);
-  color: var(--ink);
-  font: 400 1.0625rem/1.47 var(--text);
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
-}
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; text-underline-offset: .14em; }
-:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: .25rem; }
-h1, h2, h3, p, figure, pre { margin: 0; }
-p { text-wrap: pretty; }
-::selection { background: var(--brass); color: #000; }
-.dim { color: var(--dim); }
-.wrap {
-  width: min(78rem, 100%);
-  margin-inline: auto;
-  padding-left: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left, 0px));
-  padding-right: max(clamp(2rem, 5vw, 4rem), env(safe-area-inset-right, 0px));
-}
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: .5rem; z-index: 80; background: var(--ink); color: #000; padding: .4rem .8rem; border-radius: .5rem; }
-
-/* global bar */
-.bar-top {
-  position: sticky; top: 0; z-index: 50;
-  background: rgba(0, 0, 0, .72);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  backdrop-filter: saturate(180%) blur(20px);
-}
-.bar-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; font-size: .8125rem; }
-.bar-top a { color: #d6d6db; }
-.bar-top a:hover { color: #fff; text-decoration: none; }
-.bar-top .name { font-weight: 600; color: var(--ink); white-space: nowrap; }
-.bar-top nav { display: flex; gap: clamp(.9rem, 2.4vw, 2rem); }
-
-/* the plumb line */
-#pl-line, #pl-bob, #pl-tag { position: fixed; left: 0; top: 0; }
-#pl-line { z-index: 40; width: 1px; height: 1px; background: #fff; transform-origin: 0 0; mix-blend-mode: difference; pointer-events: none; will-change: transform; }
-#pl-bob { z-index: 41; width: 24px; height: 58px; transform-origin: 12px 0; touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .55)); }
-.motion #pl-bob { cursor: grab; }
-.motion #pl-bob.held { cursor: grabbing; }
-#pl-bob::after { content: ""; position: absolute; inset: -14px -18px; }
-#pl-bob svg { display: block; }
-#pl-tag { z-index: 41; width: 10.5rem; text-align: right; font: 400 .75rem/1.3 var(--mono); color: var(--brass); opacity: 0; transition: opacity .35s; pointer-events: none; }
-#pl-tag.show { opacity: 1; }
-
-/* hero */
-.hero {
-  position: relative;
-  min-height: min(calc(100svh - 2.75rem), 58rem);
-  display: flex; align-items: flex-end;
-  padding-block: 6rem clamp(2.5rem, 6vw, 4.5rem);
-  background: radial-gradient(56rem 36rem at 84% 30%, rgba(214, 178, 108, .14), transparent 70%);
-}
-h1 { font: 700 clamp(3.75rem, 14.4vw, 14rem)/.9 var(--display); letter-spacing: -.042em; }
-h1 span { display: block; }
-.thesis { margin-top: clamp(1.25rem, 3vw, 2.25rem); font: 600 clamp(1.625rem, 4.1vw, 3.5rem)/1.08 var(--display); letter-spacing: -.026em; }
-.who { margin-top: 1.1rem; max-width: 39rem; color: var(--dim); font-size: clamp(1rem, 1.4vw, 1.1875rem); }
-.who a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
-.google-me { display: flex; align-items: center; gap: .6rem; width: fit-content; max-width: 100%; margin-bottom: clamp(1.25rem, 2.6vw, 2rem); padding: .4rem .4rem .4rem .95rem; border-radius: 99rem; background: var(--tile-up); color: var(--ink); font-size: clamp(.875rem, 1.2vw, 1rem); line-height: 1.25; transition: background .25s; }
-.google-me:hover { background: var(--track); text-decoration: none; }
-.google-me svg { flex: none; color: var(--dim); }
-.google-me .q { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.google-me .go { flex: none; padding: .35rem .85rem; border-radius: 99rem; background: var(--ink); color: #000; font-weight: 600; }
-.motion .google-me, .motion .hero h1 span, .motion .thesis, .motion .who { animation: rise 1s var(--ease) both; }
-.motion .hero h1 span + span { animation-delay: .08s; }
-.motion .thesis { animation-delay: .24s; }
-.motion .who { animation-delay: .38s; }
-@keyframes rise { from { opacity: 0; transform: translateY(.22em); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
-
-/* the case */
-.manifesto { padding-block: clamp(6rem, 15vw, 13rem) clamp(5rem, 11vw, 9rem); }
-.manifesto p { max-width: 64rem; font: 600 clamp(1.875rem, 5.2vw, 4.5rem)/1.1 var(--display); letter-spacing: -.028em; }
-.manifesto a { color: inherit; text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .12em; }
-.w { color: var(--unlit); transition: color .35s; }
-.w.on { color: var(--ink); }
-
-/* type */
-.eyebrow { margin-bottom: .7rem; font: 600 clamp(1.0625rem, 1.7vw, 1.375rem) var(--display); color: var(--ink); }
-.head { font: 700 clamp(2.5rem, 6.8vw, 6.25rem)/1.03 var(--display); letter-spacing: -.038em; text-wrap: balance; max-width: 15em; }
-.head .dim { display: block; }
-.lede { margin-top: clamp(1.1rem, 2vw, 1.75rem); max-width: 42rem; color: var(--dim); font-size: clamp(1.1875rem, 1.9vw, 1.625rem); line-height: 1.32; font-weight: 500; }
-.lede b { color: var(--ink); font-weight: 600; }
-.big { display: block; font: 700 clamp(5rem, 19vw, 16rem)/.94 var(--display); letter-spacing: -.056em; font-variant-numeric: tabular-nums; }
-.big a { color: var(--ink); }
-.big a:hover { color: var(--link); text-decoration: none; }
-.big small { font-size: .42em; letter-spacing: -.02em; font-weight: 600; margin-left: .05em; }
-.big-note { margin-top: clamp(.6rem, 1.2vw, 1.1rem); max-width: 34rem; font-size: clamp(1.0625rem, 1.5vw, 1.3125rem); line-height: 1.35; color: var(--dim); font-weight: 500; }
-.big-note b { color: var(--ink); font-weight: 600; }
-.limit { margin-top: clamp(1.75rem, 3vw, 2.5rem); max-width: 42rem; color: var(--dim); }
-.limit b { color: var(--ink); font-weight: 600; }
-.more { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin-top: 1.25rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
-
-/* chapters */
-.ch { padding-block: clamp(5rem, 11vw, 9.5rem); }
-.exhibit { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.score { margin-top: clamp(2.75rem, 6vw, 5.5rem); }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(1.75rem, 3vw, 3rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
-.stat b { display: block; font: 700 clamp(2.25rem, 4.4vw, 3.75rem)/1 var(--display); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-.stat p { margin-top: .5rem; color: var(--dim); max-width: 22rem; }
-
-/* tiles */
-.tiles { display: grid; gap: .875rem; }
-.tile { background: var(--tile); border-radius: 1.625rem; padding: clamp(1.5rem, 2.8vw, 2.5rem); min-width: 0; }
-.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); margin-top: clamp(2.25rem, 4.5vw, 4rem); }
-.two { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 48rem) { .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.tile .who-says { font-size: .9375rem; color: var(--dim); font-weight: 500; }
-.refusal { display: block; margin-top: 2.5rem; font: 500 clamp(1.5rem, 2.5vw, 2.125rem)/1.12 var(--mono); color: var(--brass); }
-.tile .why { margin-top: .6rem; color: var(--dim); font-size: 1rem; }
-
-/* PLUMB's real output */
-.io { display: flex; flex-direction: column; gap: 1.1rem; }
-.io .label { font-size: .875rem; color: var(--dim); font-weight: 500; }
-.io pre { margin-top: .4rem; font: 400 clamp(.8125rem, 1.15vw, .9375rem)/1.55 var(--mono); color: var(--ink); overflow-x: auto; }
-.io .out { color: var(--brass); }
-.io .cont { display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 8ch; text-indent: -8ch; }
-.io .silent { display: block; margin-top: .25rem; font: 500 clamp(1.75rem, 3vw, 2.5rem)/1.1 var(--mono); color: var(--brass); }
-.io .why { color: var(--dim); }
-.caption { margin-top: .9rem; color: var(--dim); font-size: .875rem; }
-
-/* video */
-.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .875rem; }
-.pair figure { min-width: 0; }
-.pair video { display: block; width: 100%; aspect-ratio: 1280 / 916; object-fit: cover; border-radius: 1.25rem; background: var(--tile); }
-.pair figcaption { margin-top: .6rem; font-size: .9375rem; color: var(--dim); }
-.pair figcaption b { color: var(--ink); font-weight: 600; }
-.toggle { margin-top: .75rem; background: var(--tile-up); color: var(--ink); border: 0; border-radius: 99rem; padding: .35rem .9rem; font: 500 .8125rem var(--text); cursor: pointer; }
-
-/* bars */
-.bars-title { font-weight: 600; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
-.bars { display: grid; gap: 1.1rem; margin-top: 1.25rem; }
-.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: baseline; }
-.bar-row > span { color: var(--dim); }
-.bar-row.me > span { color: var(--ink); font-weight: 600; }
-.bar-row > b { font: 500 .9375rem var(--mono); color: var(--dim); }
-.bar-row.me > b { color: var(--ink); }
-.track { grid-column: 1 / -1; height: .6875rem; border-radius: 99rem; background: var(--tile-up); overflow: hidden; }
-.track i { display: block; height: 100%; width: var(--v); min-width: .6875rem; border-radius: 99rem; background: #5c5c61; transform-origin: left; transition: transform 1.3s var(--ease); }
-.bar-row.me .track i { background: var(--ink); }
-.motion .bars:not(.in) .track i { transform: scaleX(0); }
-
-/* chart */
-.chart { margin-top: 1rem; overflow-x: auto; }
-.chart svg { display: block; width: 100%; height: auto; }
-.chart .small { display: none; }
-.chart .grid { stroke: var(--track); stroke-width: 1; }
-.chart text { font: 400 13px var(--mono); fill: var(--dim); }
-.chart .lab-me { fill: var(--ink); font-weight: 500; }
-.series { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease); }
-.s-alone { stroke: var(--dim); }
-.s-me { stroke: var(--ink); }
-.dot-alone { fill: var(--dim); }
-.dot-me { fill: var(--ink); }
-.chart circle, .chart .end { transition: opacity .6s .9s; }
-.motion .chart:not(.in) .series { stroke-dashoffset: 1; }
-.motion .chart:not(.in) circle, .motion .chart:not(.in) .end { opacity: 0; }
-
-/* open source */
-.star { display: block; margin-top: 1.75rem; font: 700 clamp(3.25rem, 7vw, 6rem)/.95 var(--display); letter-spacing: -.045em; }
-.star small { display: block; margin-top: .4em; font-size: .24em; line-height: 1.2; letter-spacing: -.005em; font-weight: 500; color: var(--dim); }
-.tile h3 { font: 600 clamp(1.25rem, 2vw, 1.75rem)/1.15 var(--display); letter-spacing: -.015em; }
-.tile .body { margin-top: 1rem; color: var(--dim); }
-.tile .body b { color: var(--ink); font-weight: 600; }
-.tile code { font: 400 .92em var(--mono); color: var(--ink); }
-.tile .more { font-size: 1rem; gap: .3rem 1.1rem; }
-.tile.wide { grid-column: 1 / -1; }
-.chip { display: inline-block; margin-top: .7rem; padding: .22rem .7rem; border-radius: 99rem; background: var(--tile-up); color: var(--ink); font-size: .8125rem; font-weight: 500; }
-
-/* papers: the one white sheet */
-.sheet { background: var(--paper); color: var(--paper-ink); padding-block: clamp(5rem, 10vw, 8.5rem); color-scheme: light; }
-.sheet .head { color: var(--paper-ink); }
-.sheet a { color: var(--paper-link); }
-.sheet .all { margin-top: 1rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
-.papers { margin-top: clamp(2.25rem, 4vw, 3.5rem); border-bottom: 1px solid var(--paper-rule); }
-.paper { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: .3rem 1.5rem; padding-block: 1.35rem; border-top: 1px solid var(--paper-rule); }
-.paper time { font: 400 .875rem/1.8 var(--mono); color: var(--paper-dim); }
-.paper a { display: block; font: 600 clamp(1.125rem, 1.9vw, 1.5rem)/1.2 var(--display); letter-spacing: -.012em; color: var(--paper-ink); }
-.paper a:hover { color: var(--paper-link); text-decoration: none; }
-.paper p { margin-top: .35rem; color: var(--paper-dim); font: 400 .875rem/1.5 var(--mono); overflow-wrap: anywhere; }
-
-/* also built */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: .75rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
-.card { display: block; min-width: 0; padding: 1.35rem 1.5rem; border-radius: 1.25rem; background: var(--tile); color: var(--ink); transition: transform .35s var(--ease), background .25s; }
-.card:hover { background: var(--tile-up); text-decoration: none; }
-.motion .card:hover { transform: scale(1.015); }
-.card b { display: block; font-weight: 600; }
-.card span { display: block; margin-top: .2rem; color: var(--dim); font-size: .9375rem; line-height: 1.38; }
-
-/* end */
-.end-note { padding-block: clamp(6rem, 13vw, 11rem) clamp(3rem, 5vw, 4rem); }
-.end-note .mail { display: block; margin-top: 1rem; font: 700 clamp(1.625rem, 5.4vw, 4.75rem)/1.05 var(--display); letter-spacing: -.035em; color: var(--link); overflow-wrap: anywhere; }
-.elsewhere { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; margin-top: 1.75rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
-.motto { margin-top: clamp(3.5rem, 8vw, 6.5rem); font: 400 .875rem/1.5 var(--mono); color: var(--brass); text-wrap: balance; }
-.fine { margin-top: .5rem; color: var(--dim); font-size: .8125rem; }
-
-@media (max-width: 40rem) {
-  .bar-top nav a.opt { display: none; }
-  .paper { grid-template-columns: minmax(0, 1fr); }
-  h1 { font-size: 19vw; }
-  .thesis .dim { display: block; }
-  .chart .large { display: none; }
-  .chart .small { display: block; }
-}
-@media (max-width: 22rem) {
-  .google-me { padding-left: .8rem; font-size: .8125rem; }
-  .google-me svg { display: none; }
-  .google-me .go { padding-inline: .6rem; }
-}
-@supports (animation-timeline: view()) {
-  .motion .big { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; transform-origin: left center; }
-  @keyframes zoom { from { opacity: .2; transform: scale(.84); } to { opacity: 1; transform: none; } }
-}
+:root{color-scheme:dark;--bg:#1a2bb8;--deep:#0f1a7e;--ink:#f4f1e8;--soft:#c9cdf3;--dim:#8d93d8;--red:#e8321e;--tile:#14151a;--tile2:#202128;--line:rgba(244,241,232,.2)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif}
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--red);z-index:30}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.mark{display:flex;align-items:center;gap:10px;font:900 30px/1 "Big Shoulders Display",Impact,sans-serif;text-decoration:none;flex:none}
+.mark svg{width:34px;height:34px}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:10px;font-weight:500;white-space:nowrap}
+.links a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--red);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:#c92713;transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd2c9;outline-offset:2px}
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-items:end;overflow:hidden;background:radial-gradient(120% 90% at 70% 30%,#2a3fe0 0%,var(--bg) 45%,var(--deep) 100%)}
+#tower{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;width:100%;pointer-events:none}
+.hero .copy{max-width:640px;pointer-events:auto}
+h1{font:800 clamp(46px,7.2vw,96px)/.98 "Big Shoulders Display",Impact,sans-serif;margin:0 0 18px;text-wrap:balance;text-shadow:0 2px 30px rgba(10,16,90,.6)}
+.lede{font-size:clamp(17px,1.7vw,20px);color:var(--soft);margin:0 0 26px;max-width:52ch}
+.lede b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ghost{height:46px;display:inline-flex;align-items:center;padding:0 18px;border:1.5px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:500}
+.ghost:hover{border-color:var(--ink)}
+.status{display:flex;align-items:center;gap:10px;color:var(--soft);font-weight:500;margin-top:22px}
+.lamp{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(232,50,30,.25)}50%{box-shadow:0 0 0 9px rgba(232,50,30,0)}}
+.levels{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);display:grid;gap:14px;text-align:right;color:var(--soft);font-size:14px;pointer-events:none}
+.levels b{display:block;font:800 22px/1 "Big Shoulders Display",sans-serif;color:var(--ink)}
+.sign{border:3px solid var(--ink);border-radius:24px;padding:clamp(22px,3.6vw,48px);position:relative;background:linear-gradient(160deg,#2236c9 0%,var(--bg) 45%,var(--deep) 100%)}
+.sign::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);border-radius:17px;pointer-events:none}
+.rivet{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa0c8 60%,#3a428f)}
+.r1{top:16px;left:16px}.r2{top:16px;right:16px}.r3{bottom:16px;left:16px}.r4{bottom:16px;right:16px}
+h2{font:800 clamp(36px,4.6vw,60px)/1.02 "Big Shoulders Display",Impact,sans-serif;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--soft);max-width:60ch;margin:0 0 28px;font-size:17px}
+.board{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;padding:14px 16px;background:#0d0e13;border-radius:12px;border:1px solid #2a2c36}
+.row.head{background:none;border:0;padding:0 16px;color:var(--soft);font-size:14px;font-weight:500}
+.what{font:500 clamp(18px,1.7vw,22px)/1.15 "Big Shoulders Display",sans-serif;letter-spacing:.02em;color:#e8e6de}
+.what small{display:block;font:400 13px/1.3 Inter,sans-serif;color:#8d90a8;letter-spacing:0;margin-top:3px}
+.flaps{display:flex;gap:4px}
+.f{position:relative;width:clamp(22px,2.5vw,34px);height:clamp(34px,3.8vw,50px);border-radius:5px;background:linear-gradient(var(--tile2) 0 50%,var(--tile) 50% 100%);display:grid;place-items:center;font:800 clamp(20px,2.3vw,32px)/1 "Big Shoulders Display",sans-serif;color:#f6f3ea;box-shadow:inset 0 -1px 0 rgba(255,255,255,.06),0 2px 0 #000;overflow:hidden}
+.f::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000;opacity:.85}
+.f.sp{background:none;box-shadow:none;width:clamp(8px,1vw,12px)}
+.f.sp::after{display:none}
+.us .f:not(.sp){color:#ffd9d2;background:linear-gradient(#3a1410 0 50%,#2c0f0b 50% 100%)}
+.flip{animation:flip .09s linear}
+@keyframes flip{50%{transform:scaleY(.15)}}
+.note{font-size:13px;color:var(--soft);margin:16px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.card{background:rgba(9,14,80,.35);border:1px solid var(--line);border-radius:20px;padding:24px;transform-style:preserve-3d;transition:transform .25s ease,border-color .25s;will-change:transform}
+.card:hover{border-color:rgba(244,241,232,.5)}
+.card svg{width:100%;height:150px;display:block;margin-bottom:14px}
+.card h3{font:800 30px/1.05 "Big Shoulders Display",sans-serif;margin:0 0 8px}
+.card p{margin:0;color:var(--soft)}
+.num{font:900 15px/1 "Big Shoulders Display",sans-serif;color:var(--red);letter-spacing:.04em;margin-bottom:8px;display:block}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ctl{display:grid;gap:22px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:8px}
+.ctl output{font:800 22px/1 "Big Shoulders Display",sans-serif;white-space:nowrap}
+input[type=range]{width:100%;height:44px;background:none;-webkit-appearance:none;appearance:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--red) var(--p,50%),rgba(255,255,255,.18) var(--p,50%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--red)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--ink);border:4px solid var(--red);margin-top:-9px}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--red)}
+.meter{background:#0d0e13;border:1px solid #2a2c36;border-radius:18px;padding:24px}
+.meter .big{font:900 clamp(54px,7vw,92px)/.9 "Big Shoulders Display",sans-serif;color:#ffd9d2;white-space:nowrap}
+.meter .lab{color:#8d90a8;font-size:14px;margin:6px 0 20px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;color:#c7c9da}
+.bar i{display:block;height:14px;border-radius:7px;background:#3a3d52;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.v i{background:var(--red)}
+.bar.k i{background:var(--ink)}
+.bar span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;color:#f4f1e8}
+.tune{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.dial{width:100%;max-width:420px;aspect-ratio:1;margin:0 auto;display:block}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.fact{border-top:1px solid var(--line);padding-top:12px}
+.fact b{display:block;font:800 28px/1 "Big Shoulders Display",sans-serif;margin-bottom:4px}
+.fact span{color:var(--soft);font-size:15px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+details{background:rgba(9,14,80,.35);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font:600 17px/1.35 Inter,sans-serif;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--red);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 18px;color:var(--soft)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--ink);color:#141633;border-radius:24px;padding:clamp(24px,4vw,56px);position:relative;overflow:hidden}
+.ask h2{color:#141633}
+.ask p{margin:0;color:#3a3d66}
+form{display:flex;flex-wrap:wrap;gap:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input[type=email]{flex:1 1 220px;font:16px Inter,sans-serif;padding:0 16px;height:52px;border-radius:12px;border:2px solid #141633;background:#fff;color:#141633}
+form .btn{height:52px}
+#msg{flex-basis:100%;min-height:1.5em;font-size:14px;color:#3a3d66;margin:4px 0 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);padding-top:22px}
+.lift{animation:lift .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lift{from{transform:translateY(26px)}to{transform:none}}
+@media(max-width:900px){.levels{display:none}.steps{grid-template-columns:minmax(0,1fr)}.calc,.tune,.ask{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.links{display:none}.hero{min-height:auto;align-items:start;padding-top:min(78vw,420px)}#tower{height:min(84vw,460px);bottom:auto}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px}.row .what{grid-column:1/-1}.row.head{display:none}.row>div[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:#8d90a8;margin-bottom:6px}.flaps{gap:2px}.f{width:17px;height:28px;font-size:18px;border-radius:3px}.f.sp{width:6px}.flaps>.f.sp:first-child{display:none}.sign{padding-top:34px;padding-bottom:34px}.facts{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.2em minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip,.lift,.lamp{animation:none}.card{transition:none}}
 </style>
-<noscript><style>#pl-line, #pl-bob, #pl-tag { display: none; }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<div class="bar-top">
-  <div class="wrap">
-    <a class="name" href="#main">Devieswar Kancheti</a>
-    <nav aria-label="Sections">
-      <a class="opt" href="#work">Work</a>
-      <a class="opt" href="#open-source">Open source</a>
-      <a href="#papers">Papers</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</div>
-
-<!-- The plumb line. It is a real pendulum: drag the bob and it swings under gravity, then settles true. -->
-<div id="pl-line" aria-hidden="true"></div>
-<div id="pl-bob" aria-hidden="true">
-  <svg width="24" height="58" viewBox="0 0 24 58">
-    <defs>
-      <linearGradient id="brass" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stop-color="#6d5322"/><stop offset=".2" stop-color="#b8924b"/><stop offset=".44" stop-color="#f6e4b6"/><stop offset=".62" stop-color="#cfa85f"/><stop offset="1" stop-color="#5a4419"/>
-      </linearGradient>
-    </defs>
-    <rect x="10" y="0" width="4" height="5" rx="1" fill="url(#brass)"/>
-    <rect x="6" y="5" width="12" height="9" rx="1.6" fill="url(#brass)"/>
-    <path d="M3.4 15.2h17.2c.8 0 1.3.8 1 1.5L12.9 57a1 1 0 0 1-1.8 0L2.4 16.7c-.3-.7.2-1.5 1-1.5z" fill="url(#brass)"/>
-  </svg>
-</div>
-<div id="pl-tag" aria-hidden="true"></div>
-
-<main id="main">
-
-<header class="hero">
-  <div class="wrap">
-    <a class="google-me" href="https://www.google.com/search?udm=50&amp;q=Devieswar+Kancheti" aria-label="Google me: ask Google AI Mode about Devieswar Kancheti">
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5 14 14"/></svg>
-      <span class="q">Devieswar Kancheti</span>
-      <span class="go">Google me ›</span>
+<div id="bar" aria-hidden="true"></div>
+<header>
+  <nav aria-label="Main">
+    <a class="mark" href="#top" aria-label="vdos, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#f4f1e8" stroke-width="3"/><path d="M11 13l9 16 9-16" fill="none" stroke="#f4f1e8" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="20" cy="29" r="2.6" fill="#e8321e"/></svg>
+      vdos
     </a>
-    <h1><span>Devieswar</span><span>Kancheti</span></h1>
-    <p class="thesis">I build AI tools. <span class="dim">Then I prove them.</span></p>
-    <p class="who">B.Tech CSE at SRM University AP, class of 2029. Founder of Model D and Face Law Labs. Contributor to <a href="#open-source">Graphify's core and claude-mem</a>.</p>
-  </div>
+    <div class="links">
+      <a href="#numbers">Numbers</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#retune">Retune</a><a href="#faq">Questions</a>
+    </div>
+    <a class="btn" href="#invite">Request access</a>
+  </nav>
 </header>
 
-<section class="manifesto">
-  <div class="wrap">
-    <p id="case">By <a href="https://arxiv.org/abs/2211.04325">one estimate</a>, models will train on datasets as large as all public human text sometime between 2026 and 2032. After that, more of their training data will be written by other models, and someone has to check it. I build small, exact systems for that job. They run at no token cost.</p>
-  </div>
-</section>
-
-<section class="ch" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="head">When it can't prove the answer, <span class="dim">it says so.</span></h2>
-    <div class="tiles four">
-      <div class="tile"><span class="who-says">PLUMB</span><span class="refusal">silent</span><p class="why">The examples don't pin one program down.</p></div>
-      <div class="tile"><span class="who-says">AM</span><span class="refusal">CANNOT</span><p class="why">The clip follows no law it can stand behind.</p></div>
-      <div class="tile"><span class="who-says">Detect Law</span><span class="refusal">undecided</span><p class="why">The text doesn't settle it either way.</p></div>
-      <div class="tile"><span class="who-says">Face Law</span><span class="refusal">too dark to tell</span><p class="why">Below a proven light limit, it never guesses.</p></div>
+<main id="top">
+<section class="hero">
+  <canvas id="tower" aria-label="A tower of glowing points: a wide floor, three smaller levels above, light travelling down"></canvas>
+  <div class="wrap band">
+    <div class="copy">
+      <h1>The assistant you trust, for a tenth of the tokens.</h1>
+      <p class="lede">vdos sits in front of the assistant you already use. It keeps a living map of your work, answers what it already knows, and passes on only what matters. <b>Same answers. A fraction of the meter.</b></p>
+      <div class="cta"><a class="btn" href="#invite">Request an invitation</a><a class="ghost" href="#numbers">See the numbers</a></div>
+      <div class="status"><span class="lamp" aria-hidden="true"></span>Opening soon, by invitation</div>
     </div>
   </div>
 </section>
 
-<div id="work">
+<section class="band wrap" id="numbers">
+  <div class="sign reveal">
+    <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+    <h2>Measured, not promised.</h2>
+    <p class="sub">Our first run: a real 1 MB codebase, 50 questions, the same model and settings both ways. Each answer checked by name and file.</p>
+    <div class="board" role="table" aria-label="First measured run">
+      <div class="row head" role="row"><span role="columnheader">Per question</span><span role="columnheader">Sent as is</span><span role="columnheader">Through vdos</span></div>
+      <div class="row" role="row">
+        <div class="what" role="cell">Tokens read<small>everything the assistant had to take in</small></div>
+        <div data-l="Sent as is" role="cell"><div class="flaps" data-to="439,795"></div></div>
+        <div data-l="Through vdos" role="cell" class="us"><div class="flaps" data-to="46,948"></div></div>
+      </div>
+      <div class="row" role="row">
+        <div class="what" role="cell">Answered right<small>out of 50</small></div>
+        <div data-l="Sent as is" role="cell"><div class="flaps" data-to="46/50"></div></div>
+        <div data-l="Through vdos" role="cell" class="us"><div class="flaps" data-to="48/50"></div></div>
+      </div>
+      <div class="row" role="row">
+        <div class="what" role="cell">Answered without the assistant<small>vdos knew them already</small></div>
+        <div data-l="Sent as is" role="cell"><div class="flaps" data-to="0"></div></div>
+        <div data-l="Through vdos" role="cell" class="us"><div class="flaps" data-to="10"></div></div>
+      </div>
+    </div>
+    <p class="note">Internal run, December 2026. Early numbers, published as measured; your own work will give its own.</p>
+  </div>
+</section>
 
-<section class="ch" id="plumb">
-  <div class="wrap">
-    <p class="eyebrow">PLUMB</p>
-    <h2 class="head">Examples in. Exact code out. <span class="dim">Or silence.</span></h2>
-    <p class="lede">A model writes a few examples. PLUMB compiles them into a program with <b>no model inside</b>, and the program labels as many new inputs as you want for free.</p>
+<section class="band wrap" id="how">
+  <h2 class="reveal">Three moves, every question.</h2>
+  <p class="sub">The heavy part is done once and kept. What travels to the assistant each time is small.</p>
+  <div class="steps">
+    <article class="card tilt reveal">
+      <svg viewBox="0 0 300 150" aria-hidden="true" id="s1"></svg>
+      <span class="num">ONE</span><h3>It maps your work</h3>
+      <p>Everything you have becomes a living map, level above level, each one a summary of the one below. It stays on your side.</p>
+    </article>
+    <article class="card tilt reveal">
+      <svg viewBox="0 0 300 150" aria-hidden="true" id="s2"></svg>
+      <span class="num">TWO</span><h3>It answers what it knows</h3>
+      <p>Where things are, what is called what, what you asked last week: answered on the spot, at no cost, before the assistant is ever called.</p>
+    </article>
+    <article class="card tilt reveal">
+      <svg viewBox="0 0 300 150" aria-hidden="true" id="s3"></svg>
+      <span class="num">THREE</span><h3>It sends only what matters</h3>
+      <p>For the rest, the assistant reads the map, not the mountain. If the map is not enough, vdos climbs down a level, never guessing.</p>
+    </article>
+  </div>
+</section>
 
-    <div class="exhibit">
-      <div class="tiles two">
-        <div class="tile io">
-          <div><span class="label">A model wrote</span>
-<pre>"the quick brown fox"  →  "TQBF"
-"hello big world"      →  "HBW"
-"plain words here"     →  "PWH"</pre></div>
-          <div><span class="label">PLUMB shipped</span>
-<pre class="out">def f(s):
-<span class="cont">    return ''.join(([w[0] for w in ((s.upper()).split()) if w]))</span></pre></div>
+<section class="band wrap" id="pricing">
+  <div class="sign reveal">
+    <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+    <h2>Your first 100 questions are free. Then we take 30% of what we save you.</h2>
+    <p class="sub">If vdos saves you nothing, you pay us nothing. Move the sliders to see a month.</p>
+    <div class="calc">
+      <div class="ctl">
+        <div><label for="q">Questions a month <output id="qo"></output></label><input type="range" id="q" min="100" max="100000" step="100" value="5000"></div>
+        <div><label for="t">Tokens a question today <output id="to"></output></label><input type="range" id="t" min="5000" max="1000000" step="5000" value="440000"></div>
+        <div><label for="p">Price per million tokens <output id="po"></output></label><input type="range" id="p" min="0.1" max="15" step="0.1" value="4"></div>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="big" id="keep">$0</div>
+        <div class="lab">you keep each month, after our 30%</div>
+        <div class="bars">
+          <div class="bar"><span>Today</span><i id="b1"></i><span id="v1"></span></div>
+          <div class="bar v"><span>Through vdos</span><i id="b2"></i><span id="v2"></span></div>
+          <div class="bar"><span>Our 30%</span><i id="b3"></i><span id="v3"></span></div>
+          <div class="bar k"><span>You keep</span><i id="b4"></i><span id="v4"></span></div>
         </div>
-        <div class="tile io">
-          <div><span class="label">A model wrote</span>
-<pre>[3, 1, 2]  →  3</pre></div>
-          <div><span class="label">PLUMB shipped</span><span class="silent">nothing</span></div>
-          <p class="why">The length, the largest number and the first number all fit. One example can't tell them apart.</p>
-        </div>
-      </div>
-      <p class="caption">Real output from PLUMB 0.2.0.</p>
-    </div>
-
-    <div class="score">
-      <span class="big"><a href="https://doi.org/10.5281/zenodo.23937716" aria-label="90,355, see the paper"><span data-lock>90,355</span></a></span>
-      <p class="big-note"><b>new labels from 95 programs, with 0 errors against their own programs.</b> All 95 reproduced the examples Claude Opus 5.5 wrote for them.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>86 to 56</b><p>against Opus 5.5 on 100 fresh machine-made tasks, right minus wrong.</p></div>
-      <div class="stat"><b>$27 vs $1,606</b><p>per million labels at 1,000 labels per task, against Opus writing every label.</p></div>
-    </div>
-    <p class="limit"><b>What it can't do yet.</b> On rules written by people, Opus got all 50 right and PLUMB answered half.</p>
-    <p class="more"><a href="https://doi.org/10.5281/zenodo.23937716">Read the paper ›</a><a href="https://devkancheti4-design.github.io/plumb-site/">Product page ›</a></p>
-  </div>
-</section>
-
-<section class="ch" id="am">
-  <div class="wrap">
-    <p class="eyebrow">AM Math 3D</p>
-    <h2 class="head">Plan the shot as math. <span class="dim">The video model paints it.</span></h2>
-    <p class="lede">AM, a core reasoner, turns a video into <b>exact 3D numbers</b> and locks the shot you ask for before anything is generated. Every painted frame is then measured against the lock.</p>
-
-    <div class="exhibit">
-      <div class="pair" id="am-pair">
-        <figure>
-          <video controls muted loop playsinline preload="none" poster="media/chess_label_guide_last.jpg" aria-label="The locked plan: the pawn's place and size at every frame, drawn over the chessboard">
-            <source src="media/chess_label_guide.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>The locked plan.</b> The pawn's place and size at every frame, sealed before generation.</figcaption>
-        </figure>
-        <figure>
-          <video controls muted loop playsinline preload="none" poster="media/chess_label_kling_last.jpg" aria-label="What Kling 4.0 Edit painted, with its distance from the plan shown at every frame">
-            <source src="media/chess_label_kling.mp4" type="video/mp4">
-          </video>
-          <figcaption><b>What Kling 4.0 Edit painted.</b> One take, with its distance from the plan at every frame.</figcaption>
-        </figure>
-      </div>
-      <button class="toggle" id="am-toggle" type="button" hidden>Pause</button>
-    </div>
-
-    <div class="score">
-      <span class="big"><a href="https://github.com/devkancheti4-design/am-math3d/tree/main/results/chess_test" aria-label="1.7 pixels, see the proof"><span data-lock>1.7</span><small>px</small></a></span>
-      <p class="big-note"><b>median gap from the locked plan,</b> worst 3.4 px over 73 frames. The whole shot cost about $1.05. AM's own part took 166 s on a laptop and 0 tokens.</p>
-    </div>
-
-    <div class="exhibit">
-      <p class="bars-title">A mouse jump: distance from the planned landing spot</p>
-      <div class="bars" role="img" aria-label="Guided repaint 3 pixels, Veo given the plan's end frame 4 pixels and one second late, Veo with tuned words 53 pixels, Veo with normal words 201 pixels, Veo with the numbers as text 221 pixels">
-        <div class="bar-row me"><span>The guide, repainted by FLUX 3 Edit. One take.</span><b>3 px</b><div class="track"><i style="--v:1.4%"></i></div></div>
-        <div class="bar-row"><span>Veo, given the plan's end frame. 1 s late.</span><b>4 px</b><div class="track"><i style="--v:1.8%"></i></div></div>
-        <div class="bar-row"><span>Veo, tuned words</span><b>53 px</b><div class="track"><i style="--v:24%"></i></div></div>
-        <div class="bar-row"><span>Veo, normal words</span><b>201 px</b><div class="track"><i style="--v:91%"></i></div></div>
-        <div class="bar-row"><span>Veo, the numbers as text</span><b>221 px</b><div class="track"><i style="--v:100%"></i></div></div>
+        <p class="note" style="color:#8d90a8">Uses the 89.3% token cut we measured; your mix will differ. Assumes every token is billed at the price you set.</p>
       </div>
     </div>
-
-    <p class="limit"><b>What it can't do yet.</b> A 15-second ad failed: the model returned 4 seconds and ran about twice as fast. On the mouse, AM's core answered CANNOT on the clip's motion, so the jump's math was written by hand from its measurements.</p>
-    <p class="more"><a href="https://doi.org/10.5281/zenodo.23937763">Read the paper ›</a><a href="https://devkancheti4-design.github.io/am-math3d/">Website ›</a><a href="https://github.com/devkancheti4-design/am-math3d">Code ›</a></p>
   </div>
 </section>
 
-<section class="ch" id="detect-law">
-  <div class="wrap">
-    <p class="eyebrow">Detect Law</p>
-    <h2 class="head">Spots AI writing. <span class="dim">Without ever training on it.</span></h2>
-    <p class="lede">It reads two small open models and decides with <b>integer arithmetic</b>, offline on a laptop. RAID's own bot scored it on 672,000 hidden texts.</p>
-    <div class="score">
-      <span class="big"><a href="https://raid-bench.xyz/leaderboard" aria-label="92.33 percent, see the leaderboard"><span data-lock>92.33</span><small>%</small></a></span>
-      <p class="big-note"><b>of AI text caught at 5% false positives,</b> on the largest AI-text detection benchmark.</p>
-    </div>
-    <div class="exhibit">
-      <div class="bars" role="img" aria-label="Detect Law, zero-shot, 92.33 percent. Binoculars, zero-shot, 79.0 percent. Best detector trained on AI text, about 100 percent.">
-        <div class="bar-row me"><span>Detect Law, zero-shot</span><b>92.33%</b><div class="track"><i style="--v:92.33%"></i></div></div>
-        <div class="bar-row"><span>Binoculars, zero-shot</span><b>79.0%</b><div class="track"><i style="--v:79%"></i></div></div>
-        <div class="bar-row"><span>Best detector trained on AI text</span><b>about 100%</b><div class="track"><i style="--v:100%"></i></div></div>
+<section class="band wrap" id="retune">
+  <div class="tune">
+    <svg class="dial reveal" viewBox="0 0 400 400" id="dial" aria-hidden="true"></svg>
+    <div class="reveal">
+      <h2>Change what it knows, for pennies.</h2>
+      <p class="sub">Your assistant learns your way of working as you use it. When something changes, it changes with you: in moments, for pennies, with no training run and nothing to wait for.</p>
+      <div class="facts">
+        <div class="fact"><b>Yours</b><span>What it learns from you stays yours.</span></div>
+        <div class="fact"><b>Live</b><span>Learns while you work, not in a weekly batch.</span></div>
+        <div class="fact"><b>Small</b><span>The learning lives beside your work, not in a data centre.</span></div>
+        <div class="fact"><b>Undone</b><span>A lesson you regret can be taken back.</span></div>
       </div>
     </div>
-    <p class="limit"><b>What it can't do yet.</b> As far as I can find, this is the highest zero-shot score on the board, but detectors trained on AI text still rank above it.</p>
-    <p class="more"><a href="https://doi.org/10.5281/zenodo.23257822">Read the paper ›</a><a href="https://devkancheti4-design.github.io/detect-law/">Website ›</a><a href="https://github.com/liamdugan/raid/pull/216">RAID submission ›</a></p>
   </div>
 </section>
 
-<section class="ch" id="model-d">
-  <div class="wrap">
-    <p class="eyebrow">Model D</p>
-    <h2 class="head">AI on your codebase. <span class="dim">A bill that flattens.</span></h2>
-    <p class="lede">It keeps what a coding agent learns about a codebase <b>on disk</b> and tells it where to look in every new session.</p>
-    <div class="score">
-      <span class="big"><a href="https://github.com/devkancheti4-design/optimal-context-mapping/blob/main/evidence/team-year/RESULTS_TEAM_YEAR.md" aria-label="2.09 times cheaper, see the results"><span data-lock>2.09</span><small>×</small></a></span>
-      <p class="big-note"><b>cheaper over Django's 288 fixes from 2022,</b> at the same accuracy: $12.32 against $25.72, with 252 vs 253 right.</p>
-    </div>
-    <div class="exhibit">
-      <p class="bars-title">Cost per fix, replaying Django's 2022 in order</p>
-      <div class="chart" role="img" aria-label="Agent alone: 6.1, 8.3, 11.2 and 10.5 cents per fix across the four quarters of 2022. With Model D: 3.2, 4.9, 5.0 and 4.1 cents per fix.">
-        <svg class="large" viewBox="0 0 640 322" aria-hidden="true">
-          <line class="grid" x1="44" x2="640" y1="24" y2="24"/><line class="grid" x1="44" x2="640" y1="109.3" y2="109.3"/><line class="grid" x1="44" x2="640" y1="194.7" y2="194.7"/><line class="grid" x1="44" x2="640" y1="280" y2="280"/>
-          <text x="0" y="28">$0.12</text><text x="0" y="113">$0.08</text><text x="0" y="199">$0.04</text><text x="0" y="284">$0</text>
-          <text x="64" y="306" text-anchor="middle">Q1</text><text x="214" y="306" text-anchor="middle">Q2</text><text x="364" y="306" text-anchor="middle">Q3</text><text x="514" y="306" text-anchor="middle">Q4</text>
-          <path class="series s-alone" pathLength="1" d="M64 149.9 214 102.9 364 41.1 514 56"/>
-          <path class="series s-me" pathLength="1" d="M64 211.7 214 175.5 364 173.3 514 192.5"/>
-          <g class="dot-alone">
-            <circle cx="64" cy="149.9" r="5"><title>Q1 2022, agent alone: $0.061 per fix</title></circle>
-            <circle cx="214" cy="102.9" r="5"><title>Q2 2022, agent alone: $0.083 per fix</title></circle>
-            <circle cx="364" cy="41.1" r="5"><title>Q3 2022, agent alone: $0.112 per fix</title></circle>
-            <circle cx="514" cy="56" r="5"><title>Q4 2022, agent alone: $0.105 per fix</title></circle>
-          </g>
-          <g class="dot-me">
-            <circle cx="64" cy="211.7" r="5"><title>Q1 2022, with Model D: $0.032 per fix</title></circle>
-            <circle cx="214" cy="175.5" r="5"><title>Q2 2022, with Model D: $0.049 per fix</title></circle>
-            <circle cx="364" cy="173.3" r="5"><title>Q3 2022, with Model D: $0.050 per fix</title></circle>
-            <circle cx="514" cy="192.5" r="5"><title>Q4 2022, with Model D: $0.041 per fix</title></circle>
-          </g>
-          <text class="end" x="530" y="52">Agent alone</text><text class="end" x="530" y="70">$0.105</text>
-          <text class="end lab-me" x="530" y="188">With Model D</text><text class="end lab-me" x="530" y="206">$0.041</text>
-        </svg>
-        <svg class="small" viewBox="0 0 340 226" aria-hidden="true">
-          <line class="grid" x1="0" x2="340" y1="24" y2="24"/><line class="grid" x1="0" x2="340" y1="82.7" y2="82.7"/><line class="grid" x1="0" x2="340" y1="141.3" y2="141.3"/><line class="grid" x1="0" x2="340" y1="200" y2="200"/>
-          <text x="0" y="19">$0.12</text><text x="0" y="77.7">$0.08</text><text x="0" y="136.3">$0.04</text><text x="0" y="195">$0</text>
-          <text x="14" y="220" text-anchor="middle">Q1</text><text x="85" y="220" text-anchor="middle">Q2</text><text x="156" y="220" text-anchor="middle">Q3</text><text x="228" y="220" text-anchor="middle">Q4</text>
-          <path class="series s-alone" pathLength="1" d="M14 110.5 85 78.3 156 35.7 228 46"/>
-          <path class="series s-me" pathLength="1" d="M14 153.1 85 128.1 156 126.7 228 139.9"/>
-          <g class="dot-alone"><circle cx="14" cy="110.5" r="4"/><circle cx="85" cy="78.3" r="4"/><circle cx="156" cy="35.7" r="4"/><circle cx="228" cy="46" r="4"/></g>
-          <g class="dot-me"><circle cx="14" cy="153.1" r="4"/><circle cx="85" cy="128.1" r="4"/><circle cx="156" cy="126.7" r="4"/><circle cx="228" cy="139.9" r="4"/></g>
-          <text class="end" x="238" y="44">Agent alone</text><text class="end" x="238" y="60">$0.105</text>
-          <text class="end lab-me" x="238" y="136">With Model D</text><text class="end lab-me" x="238" y="152">$0.041</text>
-        </svg>
-      </div>
-    </div>
-    <p class="limit"><b>What it can't do yet.</b> An outside agent's tests on unseen codebases ranked it first but measured a smaller gain, 1.58× fewer tool calls.</p>
-    <p class="more"><a href="https://optimal-context-mapping-site.vercel.app/">Website ›</a><a href="https://github.com/devkancheti4-design/optimal-context-mapping">Code ›</a><a href="https://optimal-context-mapping-site.vercel.app/independent/">Outside test ›</a></p>
+<section class="band wrap" id="faq">
+  <h2 class="reveal">Questions.</h2>
+  <div class="faq">
+    <details><summary>What is vdos?</summary><p>A layer that sits between you and the assistant you already use. It keeps a map of your work, answers what it can itself, and sends the assistant only what a question needs.</p></details>
+    <details><summary>Do the answers get worse?</summary><p>Not in our first run: 48 of 50 right through vdos against 46 of 50 sent as is, with the same model and settings. We will keep publishing what we measure.</p></details>
+    <details><summary>How do you charge?</summary><p>Your first 100 questions are free. After that we charge 30% of the money vdos saves you, worked out question by question. No saving, no charge.</p></details>
+    <details><summary>Which assistants does it work with?</summary><p>It works in front of an assistant, not instead of one. The first integrations open with the first invitations.</p></details>
+    <details><summary>Where does my work live?</summary><p>The map is kept on your side. Questions reach your assistant as they do today, only smaller.</p></details>
+    <details><summary>When can I use it?</summary><p>We are opening to a small number of teams first. Ask for an invitation below and we will write when your seat is ready.</p></details>
   </div>
 </section>
 
-<section class="ch" id="face-law">
-  <div class="wrap">
-    <p class="eyebrow">Face Law</p>
-    <h2 class="head">Recognises a face. <span class="dim">With no neural network.</span></h2>
-    <p class="lede">Counted <b>integer tables</b> replace a trained network. No GPU, and no training beyond counting.</p>
-    <div class="score">
-      <span class="big"><a href="https://github.com/devkancheti4-design/facelaw-/blob/main/nist_submission/SUBMISSION.md" aria-label="86.5 percent, see the test"><span data-lock>86.5</span><small>%</small></a></span>
-      <p class="big-note"><b>of owners accepted at 1 stranger in 1,000,</b> in a NIST-style test on Extended Yale B. The best classic method reached 84.0%.</p>
+<section class="band wrap" id="invite">
+  <div class="ask reveal">
+    <div>
+      <h2>Ask for an invitation.</h2>
+      <p>A small number of teams first. Leave an address and we will write when your seat is ready.</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b>33 KB</b><p>The whole model.</p></div>
-      <div class="stat"><b>12.5 µs</b><p>Fastest comparison, up to 19 µs.</p></div>
-      <div class="stat"><b>1 core</b><p>One CPU core, integer look-ups only.</p></div>
-      <div class="stat"><b>124/124</b><p>Comparisons passed NIST's own test driver.</p></div>
-    </div>
-    <p class="limit"><b>What it can't do yet.</b> So far it is tested on lab faces only, the NIST entry is not submitted yet, and a photo of the owner can still open the phone unlock.</p>
-    <p class="more"><a href="https://github.com/devkancheti4-design/facelaw-/blob/main/paper/face_law_v2_paper.pdf">Read the paper ›</a><a href="https://github.com/devkancheti4-design/facelaw-/blob/main/LAWS.md">The six laws ›</a><a href="https://devkancheti4-design.github.io/facelawlabs/">Face Law Labs ›</a></p>
+    <form id="f" novalidate>
+      <label class="vh" for="email">Work email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required>
+      <button class="btn" type="submit">Request access</button>
+      <p id="msg" role="status"></p>
+    </form>
   </div>
 </section>
-
-<section class="ch" id="vdos">
-  <div class="wrap">
-    <p class="eyebrow">vdos</p>
-    <h2 class="head">English in, Bash out. <span class="dim">Level with the 2020 winner.</span></h2>
-    <p class="lede">vdos's brain learns from examples in <b>one pass</b>, offline, with no large language model. Here it meets the recipe that won NeurIPS 2020's NLC2CMD, both trained on the same 8,090 pairs of the official NL2Bash split.</p>
-    <div class="score">
-      <span class="big"><a href="https://github.com/devkancheti4-design/vdos-nlc2cmd" aria-label="0.456, see the results"><span data-lock>0.456</span></a></span>
-      <p class="big-note"><b>with five answers, on the competition's own scorer,</b> against 0.432 for the winner's recipe. With one answer it is 0.191 against 0.232. Over 556 test requests, neither gap is outside the noise.</p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>One pass</b><p>A few minutes to learn. The winner's recipe trained for 82 minutes on a GPU.</p></div>
-      <div class="stat"><b>58 ms</b><p>A request, from raw text. The winner's recipe takes 101 ms.</p></div>
-      <div class="stat"><b>556</b><p>Test requests, scored once.</p></div>
-      <div class="stat"><b>Offline</b><p>No large language model, nothing online.</p></div>
-    </div>
-    <p class="limit"><b>What it can't do yet.</b> It answers with commands it has learned, so it can't be exactly right on the 35% of test requests whose command shape never appears in training. That is where the winner's recipe pulls ahead. And this is not a leaderboard place: the 2020 final test was a different set.</p>
-    <p class="more"><a href="https://github.com/devkancheti4-design/vdos-nlc2cmd">Results and code ›</a><a href="https://devkancheti4-design.github.io/vdos-first-look/">See vdos ›</a></p>
-  </div>
-</section>
-
-<section class="ch" style="padding-top:0">
-  <div class="wrap">
-    <div class="tiles two">
-      <article class="tile">
-        <h3>neo4d</h3>
-        <span class="star"><a href="https://doi.org/10.5281/zenodo.23582871" style="color:inherit">62.5%</a></span>
-        <p class="body"><b>of 176 bugs fixed by a small model, against 30.7% alone.</b> A model-free engine that sits beside a language model, mutates its code token by token and lets the tests judge every variant. It did nothing for problems a strong model already solves.</p>
-        <p class="more"><a href="https://doi.org/10.5281/zenodo.23582871">Read the paper ›</a><a href="https://github.com/devkancheti4-design/neo4d">Code ›</a></p>
-      </article>
-      <article class="tile">
-        <h3>AM harness</h3>
-        <span class="star"><a href="https://github.com/devkancheti4-design/am/tree/master/results/coding" style="color:inherit">+8</a></span>
-        <p class="body"><b>contest problems on LiveCodeBench v6, none lost,</b> at about $0.20 per extra solve. It makes a model check and fix its own answers before they ship. On rule-finding questions it was 53 to 122× cheaper than Gemini alone, with more wrong answers, 8 vs 1 to 5.</p>
-        <p class="more"><a href="https://github.com/devkancheti4-design/am">Code ›</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-</div>
-
-<section class="ch" id="open-source">
-  <div class="wrap">
-    <p class="eyebrow">Open source</p>
-    <h2 class="head">My code ships inside tools <span class="dim">developers already use.</span></h2>
-    <div class="exhibit tiles two">
-      <article class="tile">
-        <h3>Graphify core</h3>
-        <span class="chip">Shipped in 0.9.87 and 0.9.88</span>
-        <span class="star">142k<small>GitHub stars</small></span>
-        <p class="body"><b>Four commits in its core query code,</b> credited in the release notes. Strongest matches now print first, which put the fix file in the top 5 on 63 of 114 real Django bugs, up from 53. <code>--seed</code> lets an outside ranker choose where a search starts. Three more changes are in review.</p>
-        <p class="more"><a href="https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.87">0.9.87 notes ›</a><a href="https://github.com/Graphify-Labs/graphify/releases/tag/v0.9.88">0.9.88 notes ›</a><a href="https://github.com/Graphify-Labs/graphify/pull/4358">#4358 ›</a><a href="https://github.com/Graphify-Labs/graphify/pull/4289">#4289 ›</a></p>
-      </article>
-      <article class="tile">
-        <h3>claude-mem</h3>
-        <span class="chip">Merged, shipped in v13.36.0</span>
-        <span class="star">112k<small>GitHub stars</small></span>
-        <p class="body"><b>My fix to its search service made plain-English questions work.</b> On LOCOMO's 1,536 questions, recall@10 went from 0.001 to 0.534. A sync speed-up, 131 ms to 2.6 ms on a 3.9 MB page, is in review.</p>
-        <p class="more"><a href="https://github.com/thedotmack/claude-mem/pull/4697">#4697 ›</a><a href="https://github.com/thedotmack/claude-mem/releases/tag/v13.36.0">v13.36.0 notes ›</a><a href="https://github.com/thedotmack/claude-mem/pull/4937">#4937 in review ›</a></p>
-      </article>
-      <article class="tile wide">
-        <h3>RAID</h3>
-        <span class="chip">On the leaderboard</span>
-        <p class="body" style="max-width:44rem"><b>Two Detect Law versions are on the leaderboard</b> of the ACL 2024 benchmark. I also proposed tags that disclose whether a detector trained on RAID's data, now in review.</p>
-        <p class="more"><a href="https://github.com/liamdugan/raid/pull/212">#212 ›</a><a href="https://github.com/liamdugan/raid/pull/216">#216 ›</a><a href="https://github.com/liamdugan/raid/pull/221">#221 in review ›</a></p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="sheet" id="papers">
-  <div class="wrap">
-    <h2 class="head">Papers</h2>
-    <p class="all"><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Kancheti%2C%20Devieswar%22">All on Zenodo ›</a></p>
-    <div class="papers">
-      <div class="paper"><time datetime="2026-11-04">4 Nov 2026</time><div><a href="https://doi.org/10.5281/zenodo.23937716">Silent Unless Exact: Clean Synthetic Training Data from Any Model's Examples</a><p>10.5281/zenodo.23937716</p></div></div>
-      <div class="paper"><time datetime="2026-11-04">4 Nov 2026</time><div><a href="https://doi.org/10.5281/zenodo.23937763">Numbers Before Pixels: Locking a Video Shot as Exact 3D Math Before It Is Generated</a><p>10.5281/zenodo.23937763</p></div></div>
-      <div class="paper"><time datetime="2026-11-01">1 Nov 2026</time><div><a href="https://doi.org/10.5281/zenodo.23861718">Graphify maps the code. Model D says where to start.</a><p>With Folarera Ayobami Kassim. 10.5281/zenodo.23861718</p></div></div>
-      <div class="paper"><time datetime="2026-10-28">28 Oct 2026</time><div><a href="https://github.com/devkancheti4-design/facelaw-/blob/main/paper/face_law_v2_paper.pdf">Face Law v2: counted integer laws for light-robust face verification on low-end hardware</a><p>Preprint on GitHub</p></div></div>
-      <div class="paper"><time datetime="2026-10-23">23 Oct 2026</time><div><a href="https://doi.org/10.5281/zenodo.23582871">Guess Close, Search Exact: A Formally Verified, Model-Free Memory and Mutation Engine for Language-Model Agents</a><p>10.5281/zenodo.23582871</p></div></div>
-      <div class="paper"><time datetime="2026-10-11">11 Oct 2026</time><div><a href="https://doi.org/10.5281/zenodo.23289068">Optimal Context Mapping (Model D): a shared, learning retrieval layer for AI coding agents</a><p>Software record. 10.5281/zenodo.23289068</p></div></div>
-      <div class="paper"><time datetime="2026-10-09">9 Oct 2026</time><div><a href="https://doi.org/10.5281/zenodo.23257822">The Detect Law: Zero-Shot Detection of Machine-Generated Text with an Integer-Exact, Heterogeneity-Aware Sequential Test</a><p>10.5281/zenodo.23257822</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="ch" id="also">
-  <div class="wrap">
-    <h2 class="head">Also built.</h2>
-    <div class="cards">
-      <a class="card" href="https://devkancheti4-design.github.io/bytebook/"><b>Bytebook</b><span>A free interactive CS ebook for Kalvium students, semesters 1 to 3.</span></a>
-      <a class="card" href="https://devkancheti4-design.github.io/build-your-own-ide/"><b>Bitlens</b><span>Build a language, compiler and pausable VM from scratch, then step through them in the browser.</span></a>
-      <a class="card" href="https://devkancheti4-design.github.io/cursorfx/"><b>cursorfx</b><span>Custom cursors, trails and click effects for any website, from one script tag.</span></a>
-      <a class="card" href="https://cupboard-cad-studio.netlify.app"><b>Cupboard CAD</b><span>Design furniture in 3D in the browser and get the factory cutting list, CNC drilling and a quote.</span></a>
-      <a class="card" href="https://devkancheti4-design.github.io/neo-cad/"><b>Neo CAD</b><span>Design rooms of modular furniture and show them to a customer before anything is built.</span></a>
-      <a class="card" href="https://github.com/devkancheti4-design/kiln"><b>Kiln</b><span>An offline website maker with 487,710,720 real sites to start from.</span></a>
-      <a class="card" href="https://matter-lab.netlify.app"><b>Matter Lab</b><span>Chemistry you can poke at, from a real object down six rungs of scale.</span></a>
-      <a class="card" href="https://devkancheti4-design.github.io/magic-pencil-site/"><b>Magic Pencil</b><span>A free browser game where whatever you draw comes alive.</span></a>
-      <a class="card" href="https://devkancheti4-design.github.io/menagerie/"><b>Menagerie</b><span>A chat UI for local and hosted language models where a pixel animal does the typing.</span></a>
-      <a class="card" href="https://github.com/devkancheti4-design/buggy"><b>buggy</b><span>Finds the line to open and the commit that broke your tests, with no model.</span></a>
-      <a class="card" href="https://github.com/devkancheti4-design/ship"><b>ship</b><span>One word, one safely pushed commit.</span></a>
-      <a class="card" href="https://github.com/devkancheti4-design"><b>Everything else</b><span>The rest of my public work on GitHub.</span></a>
-    </div>
-  </div>
-</section>
-
 </main>
 
-<footer class="end-note" id="contact">
-  <div class="wrap">
-    <h2 class="head">Get in touch.</h2>
-    <a class="mail" href="mailto:devkancheti4@gmail.com">devkancheti4@gmail.com</a>
-    <p class="elsewhere"><a href="https://github.com/devkancheti4-design">GitHub ›</a><a href="https://www.linkedin.com/in/devieswar-kancheti-267016391/">LinkedIn ›</a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Kancheti%2C%20Devieswar%22">Zenodo ›</a></p>
-    <p class="motto">A plumb line is true, or it is not used.</p>
-    <p class="fine">© 2026 Devieswar Kancheti. No trackers, no cookies. Updated 5 November 2026.</p>
-  </div>
-</footer>
+<footer class="band"><div class="wrap"><span>© 2026 vdos</span><span>Cheaper assistants, same quality.</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-(() => {
-  const root = document.documentElement;
-  const motion = root.classList.contains("motion");
-  const $ = (s, c = document) => c.querySelector(s);
-  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
 
-  /* The plumb line is a real pendulum. 10 px stands for 1 cm, so g = 981 cm/s² is 9810 px/s². */
-  const line = $("#pl-line"), bob = $("#pl-bob"), tag = $("#pl-tag");
-  const G = 9810, born = performance.now(), fine = matchMedia("(pointer: fine)").matches;
-  let W, H, D, th = motion ? .13 : 0, om = 0, drag = false, px = null, vx = 0, Lp = 0, raf = 0, last = 0, rest = !motion, tm = 0, yLast = scrollY;
+  /* reading bar */
+  const bar = document.getElementById('bar');
+  const onScroll = () => { const h = document.documentElement; bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + '%'; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  function measure() { W = innerWidth; H = innerHeight; D = root.scrollHeight; }
-
-  function place() {
-    const y = scrollY, k = clamp(y / (H * .75), 0, 1), e = k * k * (3 - 2 * k);
-    const edge = W - clamp((W - 1248) / 4 + 14, 14, 44);
-    const stage = W >= 900 ? W * .84 : edge;
-    const age = motion ? clamp((performance.now() - born) / 1200, 0, 1) : 1;
-    const drop = 1 - Math.pow(1 - age, 3);
-    const run = clamp(y / Math.max(1, D - H), 0, 1);
-    return { x: stage + (edge - stage) * e, L: Math.max(2, H * (.56 + .34 * run) * drop), s: W >= 900 ? 1.35 - .55 * e : .62, hero: y < H * .45, falling: age < 1 };
-  }
-
-  function paint(p) {
-    const bx = p.x + p.L * Math.sin(th), by = p.L * Math.cos(th);
-    line.style.transform = `translate(${p.x}px,0) rotate(${-th}rad) scaleY(${p.L})`;
-    bob.style.transform = `translate(${bx - 12}px,${by}px) rotate(${-th}rad) scale(${p.s})`;
-    tag.style.transform = `translate(${bx - 186}px,${by + 22 * p.s}px)`;
-    const deg = Math.abs(th) * 180 / Math.PI;
-    tag.textContent = rest ? (fine && motion ? "0.00°, true. Pull it." : "0.00°, true") : deg.toFixed(2) + "°";
-    tag.classList.toggle("show", drag || (p.hero && W >= 900));
-  }
-
-  function frame(t) {
-    raf = 0;
-    const dt = clamp((t - last) / 1000, 1 / 240, 1 / 30); last = t;
-    const p = place();
-    if (!motion) { paint(p); return; }
-    if (px === null) { px = p.x; Lp = p.L; }
-    const v = (p.x - px) / dt, ax = clamp((v - vx) / dt, -12000, 12000), Ld = clamp((p.L - Lp) / dt, -2000, 2000);
-    vx = v; px = p.x; Lp = p.L;
-    if (!drag) {
-      const L = Math.max(p.L, 200);
-      /* damping grows as the swing dies, so the line really does come to rest */
-      const c = .9 + 1.7 * Math.exp(-Math.abs(th) * 40 - Math.abs(om) * 4);
-      const a = -(G / L) * Math.sin(th) - (ax / L) * Math.cos(th) - 2 * (Ld / L) * om - c * om;
-      om += a * dt; th += om * dt;
-      rest = Math.abs(th) < .00008 && Math.abs(om) < .001 && Math.abs(ax) < 1 && !p.falling;
-      if (rest) { th = 0; om = 0; }
-    } else rest = false;
-    paint(p);
-    if (!rest || drag) raf = requestAnimationFrame(frame);
-  }
-  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-
-  if (motion) {
-    bob.addEventListener("pointerdown", e => { drag = true; tm = performance.now(); bob.setPointerCapture(e.pointerId); bob.classList.add("held"); om = 0; wake(); e.preventDefault(); });
-    bob.addEventListener("pointermove", e => {
-      if (!drag) return;
-      const p = place(), n = clamp(Math.atan2(e.clientX - p.x, Math.max(30, e.clientY)), -1.05, 1.05), now = performance.now();
-      om = clamp((n - th) / Math.max(.008, (now - tm) / 1000), -6, 6); tm = now; th = n; wake();
-    });
-    const release = () => { if (drag) { drag = false; bob.classList.remove("held"); wake(); } };
-    bob.addEventListener("pointerup", release);
-    bob.addEventListener("pointercancel", release);
-  }
-
-  /* The case: words light up as you read down the page. */
-  const para = $("#case"); let words = [], lit = -1;
-  if (motion && para) {
-    (function walk(n) {
-      [...n.childNodes].forEach(c => {
-        if (c.nodeType === 3) {
-          const f = document.createDocumentFragment();
-          c.textContent.split(/(\s+)/).forEach(t => {
-            if (!t) return;
-            if (/^\s+$/.test(t)) { f.append(t); return; }
-            const s = document.createElement("span"); s.className = "w"; s.textContent = t; f.append(s); words.push(s);
-          });
-          c.replaceWith(f);
-        } else walk(c);
+  /* 3-D tower */
+  const cv = document.getElementById('tower');
+  if (window.THREE) {
+    try {
+      const R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+      R.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      const group = new THREE.Group(); scene.add(group);
+      let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+      const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+      const LV = [{ n: 2600, r: 3.5, y: -2.4, s: .07, c: 0xf4f1e8 }, { n: 700, r: 2.2, y: -.7, s: .09, c: 0xdfe3ff }, { n: 180, r: 1.2, y: .9, s: .12, c: 0xffffff }, { n: 40, r: .55, y: 2.3, s: .17, c: 0xe8321e }];
+      const sets = LV.map(L => {
+        const home = new Float32Array(L.n * 3), pos = new Float32Array(L.n * 3);
+        for (let i = 0; i < L.n; i++) {
+          const a = rnd() * Math.PI * 2, rr = L.r * Math.sqrt(rnd()), arm = Math.sin(a * 3 + rr * 1.3) * .18;
+          home[i * 3] = Math.cos(a) * rr; home[i * 3 + 1] = L.y + (rnd() - .5) * .22 + arm * .4; home[i * 3 + 2] = Math.sin(a) * rr;
+          pos[i * 3] = (rnd() - .5) * 18; pos[i * 3 + 1] = (rnd() - .5) * 12; pos[i * 3 + 2] = (rnd() - .5) * 18;
+        }
+        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(reduce ? home.slice() : pos, 3));
+        const mat = new THREE.PointsMaterial({ size: L.s, map: dot, color: L.c, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 });
+        const pts = new THREE.Points(geo, mat); group.add(pts); return { geo, home, pos };
       });
-    })(para);
-  }
-  function light() {
-    if (!words.length) return;
-    const r = para.getBoundingClientRect(), from = H * .86, span = r.height + H * .42;
-    const n = Math.round(clamp((from - r.top) / span, 0, 1) * words.length);
-    if (n === lit) return; lit = n;
-    words.forEach((w, i) => w.classList.toggle("on", i < n));
-  }
-
-  /* Numbers run, then lock digit by digit. */
-  function lock(el) {
-    const final = el.textContent, chars = [...final], ix = chars.flatMap((c, i) => /\d/.test(c) ? [i] : []);
-    el.style.display = "inline-block"; el.style.minWidth = el.offsetWidth + "px";
-    let f = 0;
-    (function tick() {
-      f++;
-      const set = Math.floor(f / 3), out = chars.slice();
-      ix.forEach((i, n) => { if (n >= set) out[i] = String(Math.floor(Math.random() * 10)); });
-      el.textContent = out.join("");
-      if (set < ix.length) requestAnimationFrame(tick); else { el.textContent = final; el.style.minWidth = ""; }
-    })();
-  }
-  if (motion) {
-    const once = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      once.unobserve(e.target);
-      e.target.classList.add("in");
-      if (e.target.matches("[data-lock]")) lock(e.target);
-    }), { threshold: .3 });
-    $$(".bars, .chart, [data-lock]").forEach(n => once.observe(n));
+      for (const L of LV) {                                         /* thin rings at each level */
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(L.r * 1.02, .008, 6, 160), new THREE.MeshBasicMaterial({ color: 0xc9cdf3, transparent: true, opacity: .35 }));
+        ring.rotation.x = Math.PI / 2; ring.position.y = L.y; group.add(ring);
+      }
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 5.2, 8), new THREE.MeshBasicMaterial({ color: 0xe8321e, transparent: true, opacity: .55 })); beam.position.y = 0; group.add(beam);
+      const pulses = [0, 1, 2].map(k => { const m = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd9d2 })); group.add(m); return m; });
+      let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+      const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const narrow = w < 720; cam.position.set(0, 2.4, narrow ? 15 : 12.5); group.position.x = narrow ? 0 : 3.7; };
+      const ro = new ResizeObserver(size); ro.observe(cv); size();
+      let t0 = performance.now(), visible = true;
+      const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(cv);
+      const frame = now => {
+        const t = (now - t0) / 1000;
+        if (visible) {
+          if (!reduce) {
+            const k = Math.min(1, t / 2.6), e = 1 - Math.pow(1 - k, 3);
+            for (const S of sets) { const a = S.geo.attributes.position.array; if (k < 1) { for (let i = 0; i < a.length; i++) a[i] = S.pos[i] + (S.home[i] - S.pos[i]) * e; S.geo.attributes.position.needsUpdate = true; } }
+            group.rotation.y = t * .12 + mx * .5; group.rotation.x = .08 + my * .12;
+            pulses.forEach((m, j) => { const u = ((t * .35 + j / 3) % 1); m.position.set(0, 2.3 - u * 4.7, 0); m.scale.setScalar(1 - u * .6); });
+          } else { group.rotation.y = .6; pulses.forEach((m, j) => m.position.set(0, 2.3 - j * 1.5, 0)); }
+          cam.lookAt(group.position.x * .2, -.2, 0); R.render(scene, cam);
+        }
+        if (!reduce || t < .2) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    } catch (e) { cv.style.display = 'none'; }
   }
 
-  /* The two videos play only while you can see them. */
-  const pair = $("#am-pair"), vids = $$("video", pair), toggle = $("#am-toggle");
-  if (motion) {
-    let held = false;
-    vids.forEach(v => { v.controls = false; });
-    new IntersectionObserver(([e]) => vids.forEach(v => { if (e.isIntersecting && !held) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 }).observe(pair);
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => { held = !held; toggle.textContent = held ? "Play" : "Pause"; vids.forEach(v => { if (held) v.pause(); else v.play().catch(() => {}); }); });
+  /* split-flap board */
+  const CH = ' 0123456789,/';
+  const boards = [...document.querySelectorAll('.flaps')];
+  const width = Math.max(...boards.map(b => b.dataset.to.length));
+  const runBoard = () => boards.forEach((b, k) => {
+    const to = b.dataset.to.padStart(width, ' ');
+    b.innerHTML = [...to].map(c => `<span class="f${c === ' ' ? ' sp' : ''}" aria-hidden="true"></span>`).join('');
+    b.setAttribute('aria-label', b.dataset.to);
+    [...b.children].forEach((cell, i) => {
+      const goal = to[i]; if (goal === ' ') return;
+      if (reduce) { cell.textContent = goal; return; }
+      let n = 0; const spins = 6 + ((i * 7 + k * 5) % 9);
+      const tick = () => { n++; cell.classList.remove('flip'); void cell.offsetWidth; cell.classList.add('flip'); cell.textContent = n >= spins ? goal : CH[(CH.indexOf(goal) + n * 3 + 1) % CH.length]; if (n < spins) setTimeout(tick, 70); };
+      setTimeout(tick, 150 + k * 140);
+    });
+  });
+  runBoard();
+  const boardIO = new IntersectionObserver(es => { if (es[0].isIntersecting && !reduce) { runBoard(); boardIO.disconnect(); } }, { threshold: .4 });
+  boardIO.observe(document.querySelector('.board'));
+
+  /* gentle lift as sections arrive (content is visible from the start) */
+  if (!reduce) {
+    const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lift'); revealIO.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => { if (el.getBoundingClientRect().top > innerHeight) revealIO.observe(el); });
+    document.querySelectorAll('.tilt').forEach(c => {
+      c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateZ(6px)`; });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
   }
 
-  addEventListener("scroll", () => {
-    const y = scrollY, dy = y - yLast; yLast = y;
-    if (motion && !drag) om += clamp(dy * .00005, -.02, .02) * (W >= 900 ? 1 : .35);
-    rest = false; wake(); light();
-  }, { passive: true });
-  addEventListener("resize", () => { measure(); rest = false; wake(); light(); });
-  addEventListener("load", () => { measure(); wake(); });
-  measure(); wake(); light();
-})();
+  /* step drawings */
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  { const s = document.getElementById('s1'); [[150, 128, 120, 12], [150, 92, 82, 9], [150, 60, 48, 7], [150, 32, 18, 5]].forEach(([cx, cy, rx, ry], j) => {
+      s.appendChild(el('ellipse', { cx, cy, rx, ry, fill: j === 3 ? '#e8321e' : 'none', stroke: '#f4f1e8', 'stroke-width': 2, opacity: 1 - j * .12 }));
+      let sd = 11 + j; for (let i = 0; i < [40, 22, 10, 0][j]; i++) { sd = sd * 16807 % 2147483647; const a = sd / 2147483647 * 6.283; sd = sd * 16807 % 2147483647; const r = Math.sqrt(sd / 2147483647); s.appendChild(el('circle', { cx: cx + Math.cos(a) * rx * r, cy: cy + Math.sin(a) * ry * r, r: 1.8, fill: '#c9cdf3' })); }
+    }); s.appendChild(el('line', { x1: 150, y1: 32, x2: 150, y2: 128, stroke: '#e8321e', 'stroke-width': 2, 'stroke-dasharray': '4 5' })); }
+  { const s = document.getElementById('s2');
+    s.appendChild(el('rect', { x: 30, y: 30, width: 150, height: 90, rx: 14, fill: 'none', stroke: '#f4f1e8', 'stroke-width': 2 }));
+    ['where is it?', 'what is it called?', 'asked before?'].forEach((t, i) => { const x = el('text', { x: 46, y: 62 + i * 24, fill: '#c9cdf3', 'font-size': 14, 'font-family': 'Inter, sans-serif' }); x.textContent = t; s.appendChild(x); });
+    s.appendChild(el('circle', { cx: 232, cy: 75, r: 36, fill: '#e8321e' }));
+    s.appendChild(el('path', { d: 'M216 76l11 11 22-24', fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    const z = el('text', { x: 232, y: 136, fill: '#f4f1e8', 'font-size': 14, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif' }); z.textContent = '0 tokens'; s.appendChild(z); }
+  { const s = document.getElementById('s3');
+    s.appendChild(el('rect', { x: 20, y: 24, width: 110, height: 104, rx: 10, fill: 'rgba(244,241,232,.12)', stroke: '#f4f1e8', 'stroke-width': 2 }));
+    for (let i = 0; i < 9; i++) s.appendChild(el('rect', { x: 32, y: 34 + i * 10, width: 86 - (i * 13) % 40, height: 4, rx: 2, fill: '#c9cdf3', opacity: .7 }));
+    const arrow = el('path', { d: 'M140 76h60', stroke: '#e8321e', 'stroke-width': 3, 'stroke-dasharray': '6 6', fill: 'none' }); s.appendChild(arrow);
+    s.appendChild(el('path', { d: 'M196 68l10 8-10 8', fill: 'none', stroke: '#e8321e', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    s.appendChild(el('rect', { x: 216, y: 56, width: 64, height: 40, rx: 8, fill: '#f4f1e8' }));
+    for (let i = 0; i < 2; i++) s.appendChild(el('rect', { x: 226, y: 66 + i * 12, width: 44 - i * 14, height: 4, rx: 2, fill: '#1a2bb8' }));
+    if (!reduce) arrow.animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 900, iterations: Infinity }); }
+
+  /* retune dial */
+  { const s = document.getElementById('dial');
+    s.appendChild(el('circle', { cx: 200, cy: 200, r: 182, fill: '#0d0e13', stroke: '#f4f1e8', 'stroke-width': 4 }));
+    s.appendChild(el('circle', { cx: 200, cy: 200, r: 164, fill: 'none', stroke: 'rgba(244,241,232,.2)', 'stroke-width': 1 }));
+    for (let i = 0; i <= 40; i++) { const a = (-225 + i * 6.75) * Math.PI / 180, L = i % 5 ? 10 : 20; s.appendChild(el('line', { x1: 200 + Math.cos(a) * 150, y1: 200 + Math.sin(a) * 150, x2: 200 + Math.cos(a) * (150 - L), y2: 200 + Math.sin(a) * (150 - L), stroke: i > 34 ? '#e8321e' : '#f4f1e8', 'stroke-width': i % 5 ? 2 : 3 })); }
+    const lab = (t, a, r, sz) => { const x = el('text', { x: 200 + Math.cos(a * Math.PI / 180) * r, y: 200 + Math.sin(a * Math.PI / 180) * r + sz / 3, fill: '#c9cdf3', 'font-size': sz, 'text-anchor': 'middle', 'font-family': '"Big Shoulders Display", sans-serif', 'font-weight': 800 }); x.textContent = t; s.appendChild(x); };
+    lab('PENNIES', -232, 118, 16); lab('TRAINING RUN', 45, 104, 16);
+    const t = el('text', { x: 200, y: 338, fill: '#f4f1e8', 'font-size': 20, 'text-anchor': 'middle', 'font-family': '"Big Shoulders Display", sans-serif', 'font-weight': 800 }); t.textContent = 'COST TO RETUNE'; s.appendChild(t);
+    const needle = el('g', {}); needle.appendChild(el('path', { d: 'M200 200L330 200', stroke: '#e8321e', 'stroke-width': 6, 'stroke-linecap': 'round' })); needle.appendChild(el('circle', { cx: 200, cy: 200, r: 16, fill: '#f4f1e8' })); needle.appendChild(el('circle', { cx: 200, cy: 200, r: 6, fill: '#e8321e' })); s.appendChild(needle);
+    let ang = 40; needle.setAttribute('transform', `rotate(${reduce ? -212 : ang} 200 200)`);
+    if (!reduce) { const dialIO = new IntersectionObserver(es => { if (es[0].isIntersecting) { needle.animate([{ transform: 'rotate(40deg)' }, { transform: 'rotate(-212deg)' }], { duration: 1800, easing: 'cubic-bezier(.3,1.4,.4,1)', fill: 'forwards' }); needle.style.transformOrigin = '200px 200px'; needle.removeAttribute('transform'); dialIO.disconnect(); } }, { threshold: .4 }); dialIO.observe(s); } }
+
+  /* calculator */
+  const $ = id => document.getElementById(id);
+  const CUT = 1 - 46948 / 439795, FEE = .3, FREE = 100;
+  const money = v => v >= 1e6 ? '$' + (v / 1e6).toFixed(2) + 'M' : v >= 1e4 ? '$' + Math.round(v).toLocaleString('en-US') : '$' + v.toFixed(2);
+  const fmt = v => v >= 1e6 ? (v / 1e6).toFixed(v % 1e6 ? 2 : 0) + 'M' : Math.round(v).toLocaleString('en-US');
+  let shown = 0;
+  const calc = () => {
+    const q = +$('q').value, t = +$('t').value, p = +$('p').value;
+    for (const id of ['q', 't', 'p']) { const r = $(id); r.style.setProperty('--p', 100 * (r.value - r.min) / (r.max - r.min) + '%'); }
+    $('qo').textContent = fmt(q); $('to').textContent = fmt(t); $('po').textContent = '$' + p.toFixed(2);
+    const today = q * t * p / 1e6, via = today * (1 - CUT), saved = today - via, fee = Math.max(0, q - FREE) / q * saved * FEE, keep = saved - fee;
+    const vals = [today, via, fee, keep];
+    vals.forEach((v, i) => { $('b' + (i + 1)).style.width = (100 * v / Math.max(today, 1e-9)) + '%'; $('v' + (i + 1)).textContent = money(v); });
+    const from = shown, to = keep, start = performance.now();
+    if (reduce) { $('keep').textContent = money(keep); shown = keep; return; }
+    const step = now => { const k = Math.min(1, (now - start) / 400); shown = from + (to - from) * (1 - Math.pow(1 - k, 3)); $('keep').textContent = money(shown); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  ['q', 't', 'p'].forEach(id => $(id).addEventListener('input', calc)); calc();
+
+  /* invitation form */
+  const f = $('f'), email = $('email'), msg = $('msg');
+  let saved = null; try { saved = localStorage.getItem('vdos-invite'); } catch (e) {}
+  if (saved) msg.textContent = 'Saved on this device: ' + saved + '. Invitations open at launch.';
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'Please enter a full email address.'; email.focus(); return; }
+    try { localStorage.setItem('vdos-invite', v); } catch (e) {}
+    msg.textContent = 'Saved on this device: ' + v + '. Sign-ups are not sent anywhere yet; invitations open at launch.';
+    f.reset();
+  });
+}
 </script>
 </body>
 </html>
