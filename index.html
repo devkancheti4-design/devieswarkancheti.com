@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vdos</title>
-<meta name="description" content="vdos: the assistant you trust, for a tenth of the tokens. Same answers, a fraction of the meter. Opening soon, by invitation.">
+<meta name="description" content="vdos: a voice assistant with a frontier model inside. Say what you need and it manages the task. Frontier quality, a fraction of the cost. Opening soon, by invitation.">
 <meta property="og:title" content="vdos">
-<meta property="og:description" content="The assistant you trust, for a tenth of the tokens. Opening soon, by invitation.">
+<meta property="og:description" content="Say it. It's done. A voice assistant with a frontier model inside. Opening soon, by invitation.">
 <link rel="canonical" href="https://devieswarkancheti.com/">
 <meta property="og:url" content="https://devieswarkancheti.com/">
 <meta property="og:type" content="website">
@@ -126,6 +126,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 @media(max-width:720px){.links{display:none}.hero{min-height:auto;align-items:start;padding-top:min(78vw,420px)}#tower{height:min(84vw,460px);bottom:auto}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:12px}.row .what{grid-column:1/-1}.row.head{display:none}.row>div[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:#909095;margin-bottom:6px}.flaps{gap:2px}.f{width:17px;height:28px;font-size:18px;border-radius:3px}.f.sp{width:6px}.flaps>.f.sp:first-child{display:none}.sign{padding-top:34px;padding-bottom:34px}.facts{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:6.2em minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flip,.lift,.lamp{animation:none}.card{transition:none}}
+.says{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.say{border:1px solid var(--line);border-radius:18px;padding:22px 22px 20px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:border-color .3s,transform .3s}
+.say:hover{border-color:rgba(232,50,30,.6);transform:translateY(-3px)}
+.say q{display:block;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);line-height:1.1;color:var(--ink);quotes:"\201C" "\201D"}
+.say q::before{color:var(--red)}
+.say span{display:block;margin-top:12px;color:var(--dim);font-size:14px}
+@media (max-width:900px){.says{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.says{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -137,7 +145,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       vdos
     </a>
     <div class="links">
-      <a href="#numbers">Numbers</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#retune">Retune</a><a href="#faq">Questions</a>
+      <a href="#say">What it does</a><a href="#how">How it works</a><a href="#numbers">Numbers</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </div>
     <a class="btn" href="#invite">Request access</a>
   </nav>
@@ -148,34 +156,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <canvas id="tower" aria-label="A tower of glowing points: a wide floor, three smaller levels above, light travelling down"></canvas>
   <div class="wrap band">
     <div class="copy">
-      <h1>The assistant you trust, for a tenth of the tokens.</h1>
-      <p class="lede">vdos sits in front of the assistant you already use. It keeps a living map of your work, answers what it already knows, and passes on only what matters. <b>Same answers. A fraction of the meter.</b></p>
-      <div class="cta"><a class="btn" href="#invite">Request an invitation</a><a class="ghost" href="#numbers">See the numbers</a></div>
+      <h1>Say it. It&rsquo;s done.</h1>
+      <p class="lede">vdos is a voice assistant with a frontier model inside. Tell it what you need, out loud, and it manages the task for you: your files, your messages, your meetings, your day. <b>Frontier quality. A fraction of the cost.</b></p>
+      <div class="cta"><a class="btn" href="#invite">Request an invitation</a><a class="ghost" href="#say">What it can do</a></div>
       <div class="status"><span class="lamp" aria-hidden="true"></span>Opening soon, by invitation</div>
     </div>
+  </div>
+</section>
+
+<section class="band wrap" id="say">
+  <h2 class="reveal">Just say it.</h2>
+  <p class="sub">Talk the way you talk. vdos turns it into the steps, shows you the plan, and does it on your yes.</p>
+  <div class="says">
+    <div class="say reveal"><q>Move every PDF on my desktop into Receipts</q><span>Files, folders, zips, renames, several at once</span></div>
+    <div class="say reveal"><q>Join the meeting Ravi just sent me</q><span>Finds the link that came in and joins it</span></div>
+    <div class="say reveal"><q>Save Ravi 98765 43210</q><span>Contacts and numbers, said any way you like</span></div>
+    <div class="say reveal"><q>Open the deck I changed yesterday</q><span>Knows your work by when, where and what</span></div>
+    <div class="say reveal"><q>Skip this song</q><span>Music and video, without reaching for the mouse</span></div>
+    <div class="say reveal"><q>Zip the project, then make a folder for today</q><span>One sentence, many steps, in order</span></div>
   </div>
 </section>
 
 <section class="band wrap" id="numbers">
   <div class="sign reveal">
     <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
-    <h2>Measured, not promised.</h2>
-    <p class="sub">Our first run: a real 1 MB codebase, 50 questions, the same model and settings both ways. Each answer checked by name and file.</p>
+    <h2>Frontier quality, measured.</h2>
+    <p class="sub">When a task needs real thinking, vdos calls the frontier model, and sends it only what it needs. Our first run: 50 questions on a real 1 MB codebase, the same model and settings both ways, each answer checked.</p>
     <div class="board" role="table" aria-label="First measured run">
-      <div class="row head" role="row"><span role="columnheader">Per question</span><span role="columnheader">Sent as is</span><span role="columnheader">Through vdos</span></div>
+      <div class="row head" role="row"><span role="columnheader">Per question</span><span role="columnheader">Frontier alone</span><span role="columnheader">Through vdos</span></div>
       <div class="row" role="row">
-        <div class="what" role="cell">Tokens read<small>everything the assistant had to take in</small></div>
-        <div data-l="Sent as is" role="cell"><div class="flaps" data-to="439,795"></div></div>
+        <div class="what" role="cell">Tokens read<small>everything the model had to take in</small></div>
+        <div data-l="Frontier alone" role="cell"><div class="flaps" data-to="439,795"></div></div>
         <div data-l="Through vdos" role="cell" class="us"><div class="flaps" data-to="46,948"></div></div>
       </div>
       <div class="row" role="row">
         <div class="what" role="cell">Answered right<small>out of 50</small></div>
-        <div data-l="Sent as is" role="cell"><div class="flaps" data-to="46/50"></div></div>
+        <div data-l="Frontier alone" role="cell"><div class="flaps" data-to="46/50"></div></div>
         <div data-l="Through vdos" role="cell" class="us"><div class="flaps" data-to="48/50"></div></div>
       </div>
       <div class="row" role="row">
-        <div class="what" role="cell">Answered without the assistant<small>vdos knew them already</small></div>
-        <div data-l="Sent as is" role="cell"><div class="flaps" data-to="0"></div></div>
+        <div class="what" role="cell">Answered without calling it<small>vdos knew them already</small></div>
+        <div data-l="Frontier alone" role="cell"><div class="flaps" data-to="0"></div></div>
         <div data-l="Through vdos" role="cell" class="us"><div class="flaps" data-to="10"></div></div>
       </div>
     </div>
@@ -184,23 +205,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </section>
 
 <section class="band wrap" id="how">
-  <h2 class="reveal">Three moves, every question.</h2>
-  <p class="sub">The heavy part is done once and kept. What travels to the assistant each time is small.</p>
+  <h2 class="reveal">Three moves, every task.</h2>
+  <p class="sub">vdos does what it knows itself, at once. The frontier model is there for the rest.</p>
   <div class="steps">
     <article class="card tilt reveal">
       <svg viewBox="0 0 300 150" aria-hidden="true" id="s1"></svg>
-      <span class="num">ONE</span><h3>It maps your work</h3>
-      <p>Everything you have becomes a living map, level above level, each one a summary of the one below. It stays on your side.</p>
+      <span class="num">ONE</span><h3>It knows your computer</h3>
+      <p>Your files, apps, people and habits become a living map, kept on your side. That is how it understands what you mean.</p>
     </article>
     <article class="card tilt reveal">
       <svg viewBox="0 0 300 150" aria-hidden="true" id="s2"></svg>
-      <span class="num">TWO</span><h3>It answers what it knows</h3>
-      <p>Where things are, what is called what, what you asked last week: answered on the spot, at no cost, before the assistant is ever called.</p>
+      <span class="num">TWO</span><h3>It plans, you say yes</h3>
+      <p>It turns what you said into steps and reads the plan back. Nothing happens until you say yes. Ten steps run in under two seconds.</p>
     </article>
     <article class="card tilt reveal">
       <svg viewBox="0 0 300 150" aria-hidden="true" id="s3"></svg>
-      <span class="num">THREE</span><h3>It sends only what matters</h3>
-      <p>For the rest, the assistant reads the map, not the mountain. If the map is not enough, vdos climbs down a level, never guessing.</p>
+      <span class="num">THREE</span><h3>The frontier, when it counts</h3>
+      <p>For the hard thinking, a frontier model takes over and reads the map, not the mountain. Same answers, about a tenth of the tokens.</p>
     </article>
   </div>
 </section>
@@ -208,12 +229,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <section class="band wrap" id="pricing">
   <div class="sign reveal">
     <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
-    <h2>Your first 100 questions are free. Then we take 30% of what we save you.</h2>
+    <h2>Your first 100 tasks are free. Then we take 30% of what we save you.</h2>
     <p class="sub">If vdos saves you nothing, you pay us nothing. Move the sliders to see a month.</p>
     <div class="calc">
       <div class="ctl">
-        <div><label for="q">Questions a month <output id="qo"></output></label><input type="range" id="q" min="100" max="100000" step="100" value="5000"></div>
-        <div><label for="t">Tokens a question today <output id="to"></output></label><input type="range" id="t" min="5000" max="1000000" step="5000" value="440000"></div>
+        <div><label for="q">Tasks a month <output id="qo"></output></label><input type="range" id="q" min="100" max="100000" step="100" value="5000"></div>
+        <div><label for="t">Tokens a task today <output id="to"></output></label><input type="range" id="t" min="5000" max="1000000" step="5000" value="440000"></div>
         <div><label for="p">Price per million tokens <output id="po"></output></label><input type="range" id="p" min="0.1" max="15" step="0.1" value="4"></div>
       </div>
       <div class="meter" aria-live="polite">
@@ -225,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
           <div class="bar"><span>Our 30%</span><i id="b3"></i><span id="v3"></span></div>
           <div class="bar k"><span>You keep</span><i id="b4"></i><span id="v4"></span></div>
         </div>
-        <p class="note" style="color:#909095">Uses the 89.3% token cut we measured; your mix will differ. Assumes every token is billed at the price you set.</p>
+        <p class="note" style="color:#909095">Uses the 89.3% token cut we measured on frontier calls; your mix will differ. Assumes every token is billed at the price you set.</p>
       </div>
     </div>
   </div>
@@ -235,8 +256,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="tune">
     <svg class="dial reveal" viewBox="0 0 400 400" id="dial" aria-hidden="true"></svg>
     <div class="reveal">
-      <h2>Change what it knows, for pennies.</h2>
-      <p class="sub">Your assistant learns your way of working as you use it. When something changes, it changes with you: in moments, for pennies, with no training run and nothing to wait for.</p>
+      <h2>It learns how you work.</h2>
+      <p class="sub">Teach it a routine once, in your own words, and it is yours. Every yes makes it better. When something changes, it changes with you: in moments, for pennies, with no training run and nothing to wait for.</p>
       <div class="facts">
         <div class="fact"><b>Yours</b><span>What it learns from you stays yours.</span></div>
         <div class="fact"><b>Live</b><span>Learns while you work, not in a weekly batch.</span></div>
@@ -250,11 +271,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <section class="band wrap" id="faq">
   <h2 class="reveal">Questions.</h2>
   <div class="faq">
-    <details><summary>What is vdos?</summary><p>A layer that sits between you and the assistant you already use. It keeps a map of your work, answers what it can itself, and sends the assistant only what a question needs.</p></details>
-    <details><summary>Do the answers get worse?</summary><p>Not in our first run: 48 of 50 right through vdos against 46 of 50 sent as is, with the same model and settings. We will keep publishing what we measure.</p></details>
-    <details><summary>How do you charge?</summary><p>Your first 100 questions are free. After that we charge 30% of the money vdos saves you, worked out question by question. No saving, no charge.</p></details>
-    <details><summary>Which assistants does it work with?</summary><p>It works in front of an assistant, not instead of one. The first integrations open with the first invitations.</p></details>
-    <details><summary>Where does my work live?</summary><p>The map is kept on your side. Questions reach your assistant as they do today, only smaller.</p></details>
+    <details><summary>What is vdos?</summary><p>A voice assistant for your computer with a frontier model inside. You say what you need; it plans the steps, checks with you, and does them. It handles what it knows itself and calls the frontier model only for real thinking.</p></details>
+    <details><summary>Is it as good as the frontier model on its own?</summary><p>In our first run, yes: 48 of 50 right through vdos against 46 of 50 for the model on its own, with the same model and settings, at about a tenth of the tokens. We will keep publishing what we measure.</p></details>
+    <details><summary>How do you charge?</summary><p>Your first 100 tasks are free. After that we charge 30% of the money vdos saves you, worked out task by task. No saving, no charge.</p></details>
+    <details><summary>Will it do things I did not ask for?</summary><p>No. It reads every plan back and waits for your yes. Anything it moves to the bin can be brought back.</p></details>
+    <details><summary>Where does my work live?</summary><p>On your computer. The map and what it learns stay on your side; only what a hard task needs goes to the frontier model.</p></details>
     <details><summary>When can I use it?</summary><p>We are opening to a small number of teams first. Ask for an invitation below and we will write when your seat is ready.</p></details>
   </div>
 </section>
@@ -275,7 +296,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 </section>
 </main>
 
-<footer class="band"><div class="wrap"><span>© 2026 vdos</span><span>Cheaper assistants, same quality.</span></div></footer>
+<footer class="band"><div class="wrap"><span>© 2026 vdos</span><span>A voice assistant with a frontier inside.</span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
