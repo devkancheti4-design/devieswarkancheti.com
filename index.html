@@ -134,6 +134,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 .say span{display:block;margin-top:12px;color:var(--dim);font-size:14px}
 @media (max-width:900px){.says{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.says{grid-template-columns:1fr}}
+.codebox h2{margin-bottom:8px}
+.term{margin:26px 0 8px;background:#121214;border:1px solid var(--line);border-radius:14px;padding:18px 20px;font:15px/1.6 ui-monospace,Menlo,monospace;color:var(--ink)}
+.term .tl{padding:5px 0}.term .tl span{display:inline-block;min-width:54px;margin-right:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.term .tl span.v{color:var(--red)}
+.codefacts{margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){.codefacts{grid-template-columns:repeat(2,minmax(0,1fr))}.term{font-size:13px}}
 </style>
 </head>
 <body>
@@ -145,7 +150,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       vdos
     </a>
     <div class="links">
-      <a href="#say">What it does</a><a href="#how">How it works</a><a href="#numbers">Numbers</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
+      <a href="#say">What it does</a><a href="#code">Code</a><a href="#how">How it works</a><a href="#numbers">Numbers</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a>
     </div>
     <a class="btn" href="#invite">Request access</a>
   </nav>
@@ -174,6 +179,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="say reveal"><q>Open the deck I changed yesterday</q><span>Knows your work by when, where and what</span></div>
     <div class="say reveal"><q>Skip this song</q><span>Music and video, without reaching for the mouse</span></div>
     <div class="say reveal"><q>Zip the project, then make a folder for today</q><span>One sentence, many steps, in order</span></div>
+  </div>
+</section>
+
+<section class="band wrap" id="code">
+  <div class="sign reveal codebox">
+    <i class="rivet r1"></i><i class="rivet r2"></i><i class="rivet r3"></i><i class="rivet r4"></i>
+    <h2>Code, by voice.</h2>
+    <p class="sub">Select your project, then start with one word: <b>&ldquo;Code,&rdquo;</b> and say what you want. The frontier model writes it in your project, vdos reads the plan back, and nothing changes until you say yes.</p>
+    <div class="term" aria-label="An example coding request">
+      <div class="tl"><span class="you">you</span>&ldquo;Code, add a function that counts the items in the cart and show it at checkout.&rdquo;</div>
+      <div class="tl"><span class="v">vdos</span>Coding in cart: 3 files. Say yes to start.</div>
+      <div class="tl"><span class="you">you</span>&ldquo;Yes.&rdquo;</div>
+      <div class="tl"><span class="v">vdos</span>Added countItems to the cart and the count to checkout. 2 files, +7 &minus;1 lines, 10 seconds.</div>
+    </div>
+    <div class="facts codefacts">
+      <div class="fact"><b>9 of 10</b><span>small coding tasks right on the first try, checked by tests the model never saw</span></div>
+      <div class="fact"><b>13 s</b><span>typical time from yes to done</span></div>
+      <div class="fact"><b>about 5&cent;</b><span>a task at API prices</span></div>
+      <div class="fact"><b>Undo</b><span>&ldquo;Undo the code change&rdquo; puts every file back</span></div>
+    </div>
+    <p class="note">Internal run, December 2026: ten small tasks on made-up projects. Bigger work takes longer; your projects will give their own numbers.</p>
   </div>
 </section>
 
