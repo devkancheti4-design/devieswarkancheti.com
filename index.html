@@ -153,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
 <main id="top">
 <section class="hero">
-  <canvas id="tower" aria-label="A tower of glowing points: a wide floor, three smaller levels above, light travelling down"></canvas>
+  <canvas id="tower" aria-label="A sphere of glowing points that ripples as someone speaks, with a red core inside and sound waves moving out"></canvas>
   <div class="wrap band">
     <div class="copy">
       <h1>Say it. It&rsquo;s done.</h1>
@@ -319,26 +319,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       const group = new THREE.Group(); scene.add(group);
       let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
       const dot = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.35, 'rgba(255,255,255,.75)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
-      const LV = [{ n: 2600, r: 3.5, y: -2.4, s: .07, c: 0xf4f1e8 }, { n: 700, r: 2.2, y: -.7, s: .09, c: 0xe6e6e6 }, { n: 180, r: 1.2, y: .9, s: .12, c: 0xffffff }, { n: 40, r: .55, y: 2.3, s: .17, c: 0xe8321e }];
-      const sets = LV.map(L => {
-        const home = new Float32Array(L.n * 3), pos = new Float32Array(L.n * 3);
-        for (let i = 0; i < L.n; i++) {
-          const a = rnd() * Math.PI * 2, rr = L.r * Math.sqrt(rnd()), arm = Math.sin(a * 3 + rr * 1.3) * .18;
-          home[i * 3] = Math.cos(a) * rr; home[i * 3 + 1] = L.y + (rnd() - .5) * .22 + arm * .4; home[i * 3 + 2] = Math.sin(a) * rr;
-          pos[i * 3] = (rnd() - .5) * 18; pos[i * 3 + 1] = (rnd() - .5) * 12; pos[i * 3 + 2] = (rnd() - .5) * 18;
-        }
-        const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(reduce ? home.slice() : pos, 3));
-        const mat = new THREE.PointsMaterial({ size: L.s, map: dot, color: L.c, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 });
-        const pts = new THREE.Points(geo, mat); group.add(pts); return { geo, home, pos };
-      });
-      for (const L of LV) {                                         /* thin rings at each level */
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(L.r * 1.02, .008, 6, 160), new THREE.MeshBasicMaterial({ color: 0xcfcfd2, transparent: true, opacity: .35 }));
-        ring.rotation.x = Math.PI / 2; ring.position.y = L.y; group.add(ring);
+      const N = 4200, home = new Float32Array(N * 3), start = new Float32Array(N * 3), cur = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) {                                 /* points spread evenly over a sphere */
+        const y = 1 - 2 * (i + .5) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996323;
+        home[i * 3] = Math.cos(a) * r; home[i * 3 + 1] = y; home[i * 3 + 2] = Math.sin(a) * r;
+        start[i * 3] = (rnd() - .5) * 18; start[i * 3 + 1] = (rnd() - .5) * 12; start[i * 3 + 2] = (rnd() - .5) * 18;
       }
-      const beam = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 5.2, 8), new THREE.MeshBasicMaterial({ color: 0xe8321e, transparent: true, opacity: .55 })); beam.position.y = 0; group.add(beam);
-      const pulses = [0, 1, 2].map(k => { const m = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd9d2 })); group.add(m); return m; });
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(cur, 3));
+      group.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: .075, map: dot, color: 0xf4f1e8, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 })));
+      const CN = 160, cpos = new Float32Array(CN * 3);               /* the red core: the frontier inside */
+      for (let i = 0; i < CN; i++) { const u = rnd() * 2 - 1, a = rnd() * 6.283, r = .55 * Math.cbrt(rnd()), q = Math.sqrt(1 - u * u); cpos[i * 3] = Math.cos(a) * q * r; cpos[i * 3 + 1] = u * r; cpos[i * 3 + 2] = Math.sin(a) * q * r; }
+      const cgeo = new THREE.BufferGeometry(); cgeo.setAttribute('position', new THREE.BufferAttribute(cpos, 3));
+      const core = new THREE.Points(cgeo, new THREE.PointsMaterial({ size: .16, map: dot, color: 0xe8321e, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); group.add(core);
+      const waves = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .01, 6, 200), new THREE.MeshBasicMaterial({ color: 0xf4f1e8, transparent: true, opacity: 0 })); scene.add(m); return m; });
+      const RAD = 2.3;
+      const voice = t => { const w = t % 9; if (w > 6.2) return .08; const syl = Math.abs(Math.sin(t * 7.1)) * (.55 + .45 * Math.sin(t * 2.3)); return .08 + .32 * syl * Math.min(1, w * 2, (6.2 - w) * 2); };
       let mx = 0, my = 0; addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-      const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const narrow = w < 720; cam.position.set(0, 2.4, narrow ? 15 : 12.5); group.position.x = narrow ? 0 : 3.7; };
+      const size = () => { const w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); const narrow = w < 720; cam.position.set(0, .6, narrow ? 16 : 14); group.position.x = narrow ? 0 : 4.4; group.position.y = narrow ? 1.1 : .3; };
+      const narrow0 = () => cv.clientWidth < 720;
       const ro = new ResizeObserver(size); ro.observe(cv); size();
       let t0 = performance.now(), visible = true;
       const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(cv);
@@ -346,12 +344,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         const t = (now - t0) / 1000;
         if (visible) {
           if (!reduce) {
-            const k = Math.min(1, t / 2.6), e = 1 - Math.pow(1 - k, 3);
-            for (const S of sets) { const a = S.geo.attributes.position.array; if (k < 1) { for (let i = 0; i < a.length; i++) a[i] = S.pos[i] + (S.home[i] - S.pos[i]) * e; S.geo.attributes.position.needsUpdate = true; } }
+            const k = Math.min(1, t / 2.6), e = 1 - Math.pow(1 - k, 3), v = voice(t);
+            for (let i = 0; i < N; i++) {
+              const x = home[i * 3], y = home[i * 3 + 1], z = home[i * 3 + 2];
+              const ripple = Math.sin(y * 7 + t * 6) * Math.sin(x * 5 - t * 4.2) + .6 * Math.sin(z * 6 + t * 3.1);
+              const r = RAD * (1 + v * .5 * ripple);
+              for (let d = 0; d < 3; d++) { const h = home[i * 3 + d] * r; cur[i * 3 + d] = k < 1 ? start[i * 3 + d] + (h - start[i * 3 + d]) * e : h; }
+            }
+            geo.attributes.position.needsUpdate = true;
+            core.scale.setScalar(.8 + v * 1.4); core.rotation.y = -t * .8;
             group.rotation.y = t * .12 + mx * .5; group.rotation.x = .08 + my * .12;
-            pulses.forEach((m, j) => { const u = ((t * .35 + j / 3) % 1); m.position.set(0, 2.3 - u * 4.7, 0); m.scale.setScalar(1 - u * .6); });
-          } else { group.rotation.y = .6; pulses.forEach((m, j) => m.position.set(0, 2.3 - j * 1.5, 0)); }
-          cam.lookAt(group.position.x * .2, -.2, 0); R.render(scene, cam);
+            waves.forEach((m, j) => { const u = ((t * .28 + j / 3) % 1); m.position.copy(group.position); m.scale.setScalar(RAD * (1.05 + u * 1.3)); m.material.opacity = (1 - u) * .45 * Math.min(1, k * 2) * (.4 + v * 2); });
+          } else { cur.set(home.map(q => q * RAD)); geo.attributes.position.needsUpdate = true; group.rotation.y = .6; waves.forEach((m, j) => { m.position.copy(group.position); m.scale.setScalar(RAD * (1.15 + j * .35)); m.material.opacity = .3 - j * .08; }); }
+          cam.lookAt(group.position.x * .2, narrow0() ? -.6 : 0, 0); R.render(scene, cam);
         }
         if (!reduce || t < .2) requestAnimationFrame(frame);
       };
@@ -391,24 +396,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   /* step drawings */
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-  { const s = document.getElementById('s1'); [[150, 128, 120, 12], [150, 92, 82, 9], [150, 60, 48, 7], [150, 32, 18, 5]].forEach(([cx, cy, rx, ry], j) => {
-      s.appendChild(el('ellipse', { cx, cy, rx, ry, fill: j === 3 ? '#e8321e' : 'none', stroke: '#f4f1e8', 'stroke-width': 2, opacity: 1 - j * .12 }));
-      let sd = 11 + j; for (let i = 0; i < [40, 22, 10, 0][j]; i++) { sd = sd * 16807 % 2147483647; const a = sd / 2147483647 * 6.283; sd = sd * 16807 % 2147483647; const r = Math.sqrt(sd / 2147483647); s.appendChild(el('circle', { cx: cx + Math.cos(a) * rx * r, cy: cy + Math.sin(a) * ry * r, r: 1.8, fill: '#cfcfd2' })); }
-    }); s.appendChild(el('line', { x1: 150, y1: 32, x2: 150, y2: 128, stroke: '#e8321e', 'stroke-width': 2, 'stroke-dasharray': '4 5' })); }
-  { const s = document.getElementById('s2');
-    s.appendChild(el('rect', { x: 30, y: 30, width: 150, height: 90, rx: 14, fill: 'none', stroke: '#f4f1e8', 'stroke-width': 2 }));
-    ['where is it?', 'what is it called?', 'asked before?'].forEach((t, i) => { const x = el('text', { x: 46, y: 62 + i * 24, fill: '#cfcfd2', 'font-size': 14, 'font-family': 'Inter, sans-serif' }); x.textContent = t; s.appendChild(x); });
-    s.appendChild(el('circle', { cx: 232, cy: 75, r: 36, fill: '#e8321e' }));
-    s.appendChild(el('path', { d: 'M216 76l11 11 22-24', fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-    const z = el('text', { x: 232, y: 136, fill: '#f4f1e8', 'font-size': 14, 'text-anchor': 'middle', 'font-family': 'Inter, sans-serif' }); z.textContent = '0 tokens'; s.appendChild(z); }
-  { const s = document.getElementById('s3');
-    s.appendChild(el('rect', { x: 20, y: 24, width: 110, height: 104, rx: 10, fill: 'rgba(244,241,232,.12)', stroke: '#f4f1e8', 'stroke-width': 2 }));
-    for (let i = 0; i < 9; i++) s.appendChild(el('rect', { x: 32, y: 34 + i * 10, width: 86 - (i * 13) % 40, height: 4, rx: 2, fill: '#cfcfd2', opacity: .7 }));
-    const arrow = el('path', { d: 'M140 76h60', stroke: '#e8321e', 'stroke-width': 3, 'stroke-dasharray': '6 6', fill: 'none' }); s.appendChild(arrow);
-    s.appendChild(el('path', { d: 'M196 68l10 8-10 8', fill: 'none', stroke: '#e8321e', 'stroke-width': 3, 'stroke-linecap': 'round' }));
-    s.appendChild(el('rect', { x: 216, y: 56, width: 64, height: 40, rx: 8, fill: '#f4f1e8' }));
-    for (let i = 0; i < 2; i++) s.appendChild(el('rect', { x: 226, y: 66 + i * 12, width: 44 - i * 14, height: 4, rx: 2, fill: '#0b0b0c' }));
-    if (!reduce) arrow.animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 900, iterations: Infinity }); }
+  const txt = (s, t, a) => { const x = el('text', Object.assign({ fill: '#cfcfd2', 'font-size': 12, 'font-family': 'Inter, sans-serif' }, a)); x.textContent = t; s.appendChild(x); return x; };
+  { const s = document.getElementById('s1');                     /* a computer, and the map vdos keeps of it */
+    s.appendChild(el('rect', { x: 62, y: 14, width: 176, height: 108, rx: 10, fill: 'none', stroke: '#f4f1e8', 'stroke-width': 2 }));
+    s.appendChild(el('path', { d: 'M40 132h220l-14 10H54z', fill: '#f4f1e8', opacity: .85 }));
+    const N = [[110, 44, 'files'], [190, 40, 'people'], [150, 70, ''], [100, 96, 'apps'], [200, 98, 'habits']];
+    [[0, 2], [1, 2], [3, 2], [4, 2], [0, 3], [1, 4]].forEach(([i, j]) => s.appendChild(el('line', { x1: N[i][0], y1: N[i][1], x2: N[j][0], y2: N[j][1], stroke: '#cfcfd2', 'stroke-width': 1.4, opacity: .55 })));
+    N.forEach(([x, y, t], i) => { const c = el('circle', { cx: x, cy: y, r: i === 2 ? 9 : 5, fill: i === 2 ? '#e8321e' : '#f4f1e8' }); s.appendChild(c); if (t) txt(s, t, { x, y: y + (y < 70 ? -10 : 20), 'text-anchor': 'middle', 'font-size': 11 });
+      if (!reduce && i !== 2) c.animate([{ r: 5 }, { r: 6.5 }, { r: 5 }], { duration: 1800, delay: i * 300, iterations: Infinity }); }); }
+  { const s = document.getElementById('s2');                     /* your voice, the plan read back, your yes */
+    const bars = [];
+    for (let i = 0; i < 9; i++) { const h = [10, 22, 34, 18, 40, 26, 14, 30, 12][i]; const r = el('rect', { x: 14 + i * 7, y: 75 - h / 2, width: 4, height: h, rx: 2, fill: '#f4f1e8' }); s.appendChild(r); bars.push([r, h]); }
+    if (!reduce) bars.forEach(([r, h], i) => r.animate([{ transform: 'scaleY(.35)' }, { transform: 'scaleY(1)' }, { transform: 'scaleY(.5)' }], { duration: 700 + i * 60, direction: 'alternate', iterations: Infinity, easing: 'ease-in-out' }));
+    bars.forEach(([r]) => { r.style.transformBox = 'fill-box'; r.style.transformOrigin = 'center'; });
+    s.appendChild(el('rect', { x: 86, y: 26, width: 128, height: 98, rx: 12, fill: 'none', stroke: '#f4f1e8', 'stroke-width': 2 }));
+    ['find the PDFs', 'make Receipts', 'move 12 files'].forEach((t, i) => { s.appendChild(el('rect', { x: 98, y: 41 + i * 26, width: 12, height: 12, rx: 3, fill: 'none', stroke: '#e8321e', 'stroke-width': 2 })); txt(s, t, { x: 118, y: 52 + i * 26 }); });
+    s.appendChild(el('circle', { cx: 256, cy: 75, r: 30, fill: '#e8321e' }));
+    txt(s, 'YES', { x: 256, y: 83, 'text-anchor': 'middle', fill: '#fff', 'font-size': 22, 'font-weight': 800, 'font-family': '"Big Shoulders Display", sans-serif' }); }
+  { const s = document.getElementById('s3');                     /* only the hard part goes to the frontier */
+    s.appendChild(el('rect', { x: 18, y: 42, width: 92, height: 66, rx: 10, fill: 'rgba(244,241,232,.12)', stroke: '#f4f1e8', 'stroke-width': 2 }));
+    for (let i = 0; i < 4; i++) s.appendChild(el('rect', { x: 30, y: 56 + i * 11, width: 66 - (i * 17) % 34, height: 4, rx: 2, fill: '#cfcfd2', opacity: .75 }));
+    txt(s, 'just what it needs', { x: 64, y: 128, 'text-anchor': 'middle', 'font-size': 11 });
+    const arrow = el('path', { d: 'M120 75h70', stroke: '#e8321e', 'stroke-width': 3, 'stroke-dasharray': '6 6', fill: 'none' }); s.appendChild(arrow);
+    s.appendChild(el('path', { d: 'M186 67l10 8-10 8', fill: 'none', stroke: '#e8321e', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    const g = el('g', {}); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; g.appendChild(el('line', { x1: 248 + Math.cos(a) * 30, y1: 72 + Math.sin(a) * 30, x2: 248 + Math.cos(a) * 40, y2: 72 + Math.sin(a) * 40, stroke: '#f4f1e8', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: .7 })); } s.appendChild(g);
+    s.appendChild(el('circle', { cx: 248, cy: 72, r: 22, fill: '#f4f1e8' })); s.appendChild(el('circle', { cx: 248, cy: 72, r: 9, fill: '#e8321e' }));
+    txt(s, 'frontier model', { x: 248, y: 132, 'text-anchor': 'middle', 'font-size': 11 });
+    if (!reduce) { arrow.animate([{ strokeDashoffset: 24 }, { strokeDashoffset: 0 }], { duration: 900, iterations: Infinity }); g.style.transformOrigin = '248px 72px'; g.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(30deg)' }], { duration: 3000, iterations: Infinity }); } }
 
   /* retune dial */
   { const s = document.getElementById('dial');
